@@ -220,6 +220,11 @@ input:focus, textarea:focus, select:focus {
 @media (max-width: 768px) {
     body { flex-direction: column; }
     aside { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    main { padding: 1.25rem; width: 100%; min-width: 0; }
+    header { flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .actions { flex-wrap: wrap; }
+    .btn { padding: 0.7rem 1.2rem; }
+    .card { padding: 1.25rem; }
 }
 
 /* --- Kanban Board & Tasks --- */

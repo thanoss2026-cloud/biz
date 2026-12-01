@@ -12,7 +12,7 @@ body {
 
 .hero-slider {
     position: relative;
-    width: 100vw;
+    width: 100%; /* 100vw dikey kaydırma çubuğu genişliği kadar yatay taşma yapıyordu */
     height: 100vh; /* Full viewport height or use a fixed height like 600px */
     overflow: hidden;
     display: flex;
