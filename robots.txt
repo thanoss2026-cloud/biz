@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Test ve geçici sayfalar - index'lenmesin
+Disallow: /slider-test.html
+Disallow: /slider-test.css
+Disallow: /slider-test.js
+Disallow: /index_backup.html
+Disallow: /temp_admin.html
+Disallow: /admin.html
+Disallow: /hosgeldin.html
+Disallow: /hosgeldin.css
+
+# Script dosyaları
+Disallow: /get_error_el_test.js
+Disallow: /get_last_click.js
+Disallow: /test_exact.js
+Disallow: /test_login.js
+Disallow: /test_script.js
+Disallow: /temp_5.js
+Disallow: /temp_6.js
+Disallow: /temp_7.js
+Disallow: /temp_script.js
+Disallow: /firebase-config.js
+Disallow: /server.js
+Disallow: /script.js
+Disallow: /ms30635192.txt
+
+Sitemap: https://www.bizitworks.com/sitemap.xml
