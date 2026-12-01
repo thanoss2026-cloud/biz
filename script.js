@@ -297,20 +297,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (typeof firebase !== 'undefined' && typeof isFirebaseConfigured === 'function' && isFirebaseConfigured()) {
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
-        const contentRef = db.ref('site_content');
+        // Güvenlik: Ziyaretçiler yalnızca herkese açık içerik düğümlerini (tr/en) okur.
+        // site_content kökü (adaylar, yönetici sayfaları vb.) asla istemciye çekilmez.
+        const cloudData = {};
+        const applyCloudContent = () => {
+            translations = {
+                tr: { ...defaultTranslations.tr, ...cloudData.tr },
+                en: { ...defaultTranslations.en, ...cloudData.en }
+            };
+            const currentLang = localStorage.getItem('preferred_lang') || 'tr';
+            setLanguage(currentLang);
+            localStorage.setItem('bizsolutions_content_cache', JSON.stringify(translations));
+        };
 
         // Listen for Real-time Updates
-        contentRef.on('value', (snapshot) => {
-            const cloudData = snapshot.val();
-            if (cloudData) {
-                translations = {
-                    tr: { ...defaultTranslations.tr, ...cloudData.tr },
-                    en: { ...defaultTranslations.en, ...cloudData.en }
-                };
-                const currentLang = localStorage.getItem('preferred_lang') || 'tr';
-                setLanguage(currentLang);
-                localStorage.setItem('bizsolutions_content_cache', JSON.stringify(translations));
-            }
+        ['tr', 'en'].forEach((lang) => {
+            db.ref('site_content/' + lang).on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val) {
+                    cloudData[lang] = val;
+                    applyCloudContent();
+                }
+            });
         });
     } else {
         // Fallback to Local Cache if Firebase is not configured
