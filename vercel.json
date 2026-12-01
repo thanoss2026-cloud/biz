@@ -1,61 +1,52 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
     {
-      "source": "/anasayfa",
-      "destination": "/"
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
     },
     {
-      "source": "/home",
-      "destination": "/"
+      "source": "/slider-test(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     },
     {
-      "source": "/hizmetler",
-      "destination": "/hizmetler.html"
-    },
-    {
-      "source": "/services",
-      "destination": "/hizmetler.html"
-    },
-    {
-      "source": "/hakkimizda",
-      "destination": "/hakkimizda.html"
-    },
-    {
-      "source": "/about-us",
-      "destination": "/hakkimizda.html"
-    },
-    {
-      "source": "/iletisim",
-      "destination": "/iletisim.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/iletisim.html"
-    },
-    {
-      "source": "/kullanim-kosullari",
-      "destination": "/kullanim-kosullari.html"
-    },
-    {
-      "source": "/terms-of-use",
-      "destination": "/kullanim-kosullari.html"
-    },
-    {
-      "source": "/gizlilik-politikasi",
-      "destination": "/gizlilik-politikasi.html"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/gizlilik-politikasi.html"
-    },
-    {
-      "source": "/kvkk",
-      "destination": "/kvkk.html"
-    },
-    {
-      "source": "/gdpr",
-      "destination": "/kvkk.html"
+      "source": "/index_backup(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/slider-test.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/index_backup.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/temp_admin.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/hosgeldin.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [],
+  "cleanUrls": true,
+  "trailingSlash": false
 }
