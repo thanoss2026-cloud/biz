@@ -1,18 +1,19 @@
 User-agent: *
 Allow: /
 
-# Test ve geçici sayfalar - index'lenmesin
+# Dahili / kişiye özel sayfalar - index'lenmesin
+# (cleanUrls açık olduğu için uzantısız yazıldı; /admin hem /admin hem /admin.html'i kapsar)
+Disallow: /admin
+Disallow: /hosgeldin
+Disallow: /yonetici-bilgi
+Disallow: /feedback
+Disallow: /cv-template
+Disallow: /email_sablonu
 Disallow: /slider-test.html
-Disallow: /slider-test.css
-Disallow: /slider-test.js
-Disallow: /admin.html
-Disallow: /hosgeldin.html
-Disallow: /hosgeldin.css
+Disallow: /slider-test$
 
-# Script dosyaları
-Disallow: /firebase-config.js
-Disallow: /server.js
-Disallow: /script.js
-Disallow: /ms30635192.txt
+# Not: CSS ve JS dosyaları (style.css, slider-test.css, script.js, slider-test.js,
+# firebase-config.js) bilerek engellenmiyor. Google sayfayı render ederken bunlara
+# erişemezse ana sayfayı stilsiz/eksik görür ve sıralamayı olumsuz etkiler.
 
 Sitemap: https://www.bizitworks.com/sitemap.xml

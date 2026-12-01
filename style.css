@@ -252,7 +252,7 @@ header.scrolled .nav-links a {
     display: flex;
     align-items: center;
     position: relative;
-    background: url('assets/tech_hero.png') center/cover no-repeat;
+    background: url('assets/tech_hero.webp') center/cover no-repeat;
     overflow: hidden;
     text-align: center;
 }
@@ -528,7 +528,7 @@ header.scrolled .lang-btn {
 
 .about-visual {
     height: 450px;
-    background: url('assets/ai_automation.png') center/cover;
+    background: url('assets/ai_automation.webp') center/cover;
     border-radius: 0;
     position: relative;
     display: flex;
