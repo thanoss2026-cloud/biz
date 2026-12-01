@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // --- Multi-Language Support & Cloud Dynamic Content ---
     const defaultTranslations = {
         tr: {
-            title: "BIZ IT Works | AI Solutions, Digital Transformation, Software Development & IT Outsourcing",
+            title: "BIZ IT Works | Web, Mobil & Yapay Zeka Çözümleri",
             meta_description: "BIZ IT Works helps businesses accelerate digital transformation with AI solutions, custom software development, workflow automation, cloud services, cybersecurity, managed IT services and expert outsourcing.",
             meta_keywords: "yazılım outsourcing, yazılım kiralama, web geliştirme, mobil uygulama, yapay zeka, kurumsal yazılım",
             nav_home: "Ana Sayfa",
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         },
         en: {
             // ENGLISH TRANSLATIONS (Identical structure to TR)
-            title: "BIZ IT Works | AI Solutions, Digital Transformation, Software Development & IT Outsourcing",
+            title: "BIZ IT Works | Web, Mobile & AI Solutions",
             meta_description: "BIZ IT Works helps businesses accelerate digital transformation with AI solutions, custom software development, workflow automation, cloud services, cybersecurity, managed IT services and expert outsourcing.",
             meta_keywords: "software outsourcing, staff augmentation, web development, mobile app, artificial intelligence, enterprise software",
             nav_home: "Home",
