@@ -460,6 +460,26 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
 
     </main>
     <script>
+        // --- XSS koruması ---
+        // Veritabanından gelen her değer innerHTML'e basılmadan önce bu fonksiyonlardan geçmeli.
+        // Özellikle feedback düğümü herkese açık yazılabilir olduğu için kritik.
+        function esc(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        // onclick="fn('...')" gibi HTML özniteliği içindeki JS string'leri için
+        function jsAttr(value) {
+            return esc(String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' '));
+        }
+        function score(value) {
+            const n = parseInt(value, 10);
+            return Number.isFinite(n) && n >= 1 && n <= 5 ? n : '-';
+        }
+
         let db = null;
         let auth = null;
         let currentLang = 'tr';
@@ -684,14 +704,14 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     div.style.cssText = 'background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border-radius: 4px;';
                     div.innerHTML = `
                         <div>
-                            <strong style="display: block; margin-bottom: 0.3rem;">${person.name}</strong>
-                            <a href="${url}" target="_blank" style="color: var(--primary); font-size: 0.85rem; text-decoration: underline;">${displayUrl}</a>
+                            <strong style="display: block; margin-bottom: 0.3rem;">${esc(person.name)}</strong>
+                            <a href="${esc(url)}" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.85rem; text-decoration: underline;">${esc(displayUrl)}</a>
                         </div>
                         <div style="display: flex; gap: 0.5rem;">
                             <a href="mailto:?subject=Aram%C4%B1za%20Ho%C5%9F%20Geldin!&body=Merhaba%20${encodeURIComponent(person.name)},%0D%0A%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20ailesine%20kat%C4%B1ld%C4%B1%C4%9F%C4%B1n%20i%C3%A7in%20%C3%A7ok%20mutluyuz.%20Sana%20%C3%B6zel%20haz%C4%B1rlad%C4%B1%C4%9F%C4%B1m%C4%B1z%20kar%C5%9F%C4%B1lama%20sayfas%C4%B1na%20a%C5%9Fa%C4%9F%C4%B1daki%20linkten%20ula%C5%9Fabilirsin%3A%0D%0A${encodeURIComponent(url)}%0D%0A%0D%0ATekrar%20ho%C5%9F%20geldin!%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20Ailesi" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #2563eb; color: white; text-decoration: none;" title="Mail İstemcisinde Aç (Taslak)"><i class="fas fa-envelope"></i></a>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyMailText('${person.name.replace(/'/g, "\\'")}', '${url}')" title="Sadece Metni Kopyala (Natro Webmail için)"><i class="fas fa-file-alt"></i></button>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155; color: white;" onclick="copyToClipboard('${url}')" title="Sadece Linki Kopyala"><i class="fas fa-link"></i></button>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteWelcomeLink('${id}')" title="Sil"><i class="fas fa-trash"></i></button>
+                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyMailText('${jsAttr(person.name)}', '${jsAttr(url)}')" title="Sadece Metni Kopyala (Natro Webmail için)"><i class="fas fa-file-alt"></i></button>
+                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155; color: white;" onclick="copyToClipboard('${jsAttr(url)}')" title="Sadece Linki Kopyala"><i class="fas fa-link"></i></button>
+                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteWelcomeLink('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                         </div>
                     `;
                     container.appendChild(div);
@@ -877,18 +897,18 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     div.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
                             <div>
-                                <strong style="display: block; margin-bottom: 0.2rem;">${person.name}</strong>
-                                <span style="font-size: 0.8rem; color: #94a3b8;">${person.position || ''} ${person.department ? '— ' + person.department : ''}</span><br>
-                                <a href="${url}" target="_blank" style="color: var(--primary); font-size: 0.82rem; text-decoration: underline;">${displayUrl}</a>
+                                <strong style="display: block; margin-bottom: 0.2rem;">${esc(person.name)}</strong>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">${esc(person.position || '')} ${person.department ? '— ' + esc(person.department) : ''}</span><br>
+                                <a href="${esc(url)}" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; text-decoration: underline;">${esc(displayUrl)}</a>
                             </div>
                             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                                 <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #2563eb; color: white;"
-                                    onclick="copyMgrMailText('${person.name.replace(/'/g, "\'")}', '${person.managerName ? person.managerName.replace(/'/g, "\'") : 'Yönetici'}', '${url}')"
+                                    onclick="copyMgrMailText('${jsAttr(person.name)}', '${jsAttr(person.managerName || 'Yönetici')}', '${jsAttr(url)}')"
                                     title="Mail Metnini Kopyala"><i class="fas fa-file-alt"></i></button>
                                 <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155; color: white;"
-                                    onclick="copyToClipboard('${url}')" title="Linki Kopyala"><i class="fas fa-link"></i></button>
+                                    onclick="copyToClipboard('${jsAttr(url)}')" title="Linki Kopyala"><i class="fas fa-link"></i></button>
                                 <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;"
-                                    onclick="deleteManagerLink('${id}')" title="Sil"><i class="fas fa-trash"></i></button>
+                                    onclick="deleteManagerLink('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                             </div>
                         </div>
                     `;
@@ -986,8 +1006,8 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             cvSkills.forEach((s, idx) => {
                 container.innerHTML += `
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
-                        <input type="text" placeholder="Kategori (Örn: DATABASES)" value="${s.category}" onchange="cvSkills[${idx}].category = this.value" style="flex: 1;">
-                        <input type="text" placeholder="Detaylar" value="${s.details}" onchange="cvSkills[${idx}].details = this.value" style="flex: 2;">
+                        <input type="text" placeholder="Kategori (Örn: DATABASES)" value="${esc(s.category)}" onchange="cvSkills[${idx}].category = this.value" style="flex: 1;">
+                        <input type="text" placeholder="Detaylar" value="${esc(s.details)}" onchange="cvSkills[${idx}].details = this.value" style="flex: 2;">
                         <button class="btn" style="background: #ef4444;" onclick="cvSkills.splice(${idx}, 1); renderCVSkills()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
@@ -1001,8 +1021,8 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             cvEdu.forEach((e, idx) => {
                 container.innerHTML += `
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
-                        <input type="text" placeholder="Derece / Sertifika" value="${e.degree}" onchange="cvEdu[${idx}].degree = this.value" style="flex: 1;">
-                        <input type="text" placeholder="Kurum ve Yıl" value="${e.institution}" onchange="cvEdu[${idx}].institution = this.value" style="flex: 1;">
+                        <input type="text" placeholder="Derece / Sertifika" value="${esc(e.degree)}" onchange="cvEdu[${idx}].degree = this.value" style="flex: 1;">
+                        <input type="text" placeholder="Kurum ve Yıl" value="${esc(e.institution)}" onchange="cvEdu[${idx}].institution = this.value" style="flex: 1;">
                         <button class="btn" style="background: #ef4444;" onclick="cvEdu.splice(${idx}, 1); renderCVEdu()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
@@ -1016,8 +1036,8 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             cvLang.forEach((l, idx) => {
                 container.innerHTML += `
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
-                        <input type="text" placeholder="Dil" value="${l.language}" onchange="cvLang[${idx}].language = this.value" style="flex: 1;">
-                        <input type="text" placeholder="Seviye" value="${l.level}" onchange="cvLang[${idx}].level = this.value" style="flex: 1;">
+                        <input type="text" placeholder="Dil" value="${esc(l.language)}" onchange="cvLang[${idx}].language = this.value" style="flex: 1;">
+                        <input type="text" placeholder="Seviye" value="${esc(l.level)}" onchange="cvLang[${idx}].level = this.value" style="flex: 1;">
                         <button class="btn" style="background: #ef4444;" onclick="cvLang.splice(${idx}, 1); renderCVLang()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
@@ -1032,12 +1052,12 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                 container.innerHTML += `
                     <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1);">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.5rem;">
-                            <input type="text" placeholder="Görev Unvanı (Örn: Tech Lead)" value="${e.jobTitle}" onchange="cvExp[${idx}].jobTitle = this.value">
-                            <input type="text" placeholder="Şirket Adı" value="${e.company}" onchange="cvExp[${idx}].company = this.value">
-                            <input type="text" placeholder="Süre & Tarih (Örn: Feb 2023 - Jun 2026)" value="${e.duration}" onchange="cvExp[${idx}].duration = this.value">
-                            <input type="text" placeholder="Lokasyon (Örn: Berlin, Germany)" value="${e.location}" onchange="cvExp[${idx}].location = this.value">
+                            <input type="text" placeholder="Görev Unvanı (Örn: Tech Lead)" value="${esc(e.jobTitle)}" onchange="cvExp[${idx}].jobTitle = this.value">
+                            <input type="text" placeholder="Şirket Adı" value="${esc(e.company)}" onchange="cvExp[${idx}].company = this.value">
+                            <input type="text" placeholder="Süre & Tarih (Örn: Feb 2023 - Jun 2026)" value="${esc(e.duration)}" onchange="cvExp[${idx}].duration = this.value">
+                            <input type="text" placeholder="Lokasyon (Örn: Berlin, Germany)" value="${esc(e.location)}" onchange="cvExp[${idx}].location = this.value">
                         </div>
-                        <textarea rows="4" placeholder="Deneyim detayları (Her satıra bir madde yazabilirsiniz)" onchange="cvExp[${idx}].description = this.value" style="width: 100%; margin-top: 0.5rem;">${e.description}</textarea>
+                        <textarea rows="4" placeholder="Deneyim detayları (Her satıra bir madde yazabilirsiniz)" onchange="cvExp[${idx}].description = this.value" style="width: 100%; margin-top: 0.5rem;">${esc(e.description)}</textarea>
                         <div style="text-align: right; margin-top: 0.5rem;">
                             <button class="btn" style="background: #ef4444; font-size: 0.8rem;" onclick="cvExp.splice(${idx}, 1); renderCVExp()">Kaldır</button>
                         </div>
@@ -1074,16 +1094,19 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                             <strong style="color: var(--primary); font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">GELEN DEĞERLENDİRMELER (${feedbacks.length})</strong>`;
                         
                         feedbacks.forEach(f => {
+                            if (!f || typeof f !== 'object') return;
+                            const verdict = String(f.verdict ?? '');
+                            const verdictColor = verdict.includes('Olumlu') ? '#22c55e' : (verdict.includes('Olumsuz') ? '#ef4444' : '#eab308');
                             feedbackHTML += `
                                 <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem;">
-                                    <div><strong>Yönetici:</strong> ${f.manager_name}</div>
+                                    <div><strong>Yönetici:</strong> ${esc(f.manager_name)}</div>
                                     <div style="display: flex; gap: 1rem; margin: 0.25rem 0; flex-wrap: wrap;">
-                                        <span><strong>Teknik:</strong> ${f.technical_score}/5</span>
-                                        <span><strong>Uyum:</strong> ${f.culture_score}/5</span>
-                                        <span><strong>Rol:</strong> ${f.role_score ? f.role_score : '-'}/5</span>
-                                        <span><strong>Karar:</strong> <span style="color: ${f.verdict.includes('Olumlu') ? '#22c55e' : (f.verdict.includes('Olumsuz') ? '#ef4444' : '#eab308')}">${f.verdict}</span></span>
+                                        <span><strong>Teknik:</strong> ${score(f.technical_score)}/5</span>
+                                        <span><strong>Uyum:</strong> ${score(f.culture_score)}/5</span>
+                                        <span><strong>Rol:</strong> ${score(f.role_score)}/5</span>
+                                        <span><strong>Karar:</strong> <span style="color: ${verdictColor}">${esc(verdict)}</span></span>
                                     </div>
-                                    ${f.comments ? `<div style="color: var(--text-dim); font-style: italic;">"${f.comments}"</div>` : ''}
+                                    ${f.comments ? `<div style="color: var(--text-dim); font-style: italic;">"${esc(f.comments)}"</div>` : ''}
                                 </div>
                             `;
                         });
@@ -1095,13 +1118,13 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     div.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
-                                <strong style="display: block; font-size: 1.1rem; margin-bottom: 0.2rem;">${c.name}</strong>
-                                <span style="color: var(--text-dim); font-size: 0.85rem;">${c.title}</span>
+                                <strong style="display: block; font-size: 1.1rem; margin-bottom: 0.2rem;">${esc(c.name)}</strong>
+                                <span style="color: var(--text-dim); font-size: 0.85rem;">${esc(c.title)}</span>
                             </div>
                             <div style="display: flex; gap: 0.5rem;">
-                                <a href="${cvUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #22c55e; color: white; text-decoration: none;" title="CV'yi Görüntüle"><i class="fas fa-file-invoice"></i> CV'ye Git</a>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyToClipboard('${feedbackUrl}')" title="Değerlendirme Formu Linkini Kopyala"><i class="fas fa-link"></i> Anket Linkini Kopyala</button>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteCandidate('${id}')" title="Sil"><i class="fas fa-trash"></i></button>
+                                <a href="${esc(cvUrl)}" target="_blank" rel="noopener" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #22c55e; color: white; text-decoration: none;" title="CV'yi Görüntüle"><i class="fas fa-file-invoice"></i> CV'ye Git</a>
+                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyToClipboard('${jsAttr(feedbackUrl)}')" title="Değerlendirme Formu Linkini Kopyala"><i class="fas fa-link"></i> Anket Linkini Kopyala</button>
+                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteCandidate('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                             </div>
                         </div>
                         ${feedbackHTML}
