@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "site_content": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+
+      "tr": { ".read": true },
+      "en": { ".read": true },
+      "manager_settings": { ".read": true },
+
+      "welcome_pages": {
+        "$id": { ".read": true }
+      },
+      "manager_pages": {
+        "$id": { ".read": true }
+      },
+
+      "candidates": {
+        "$candidateId": {
+          ".read": true,
+          "feedback": {
+            "$feedbackId": {
+              ".write": "!data.exists() && newData.exists()"
+            }
+          }
+        }
+      }
+    }
+  }
+}
