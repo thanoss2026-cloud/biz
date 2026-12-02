@@ -9,10 +9,8 @@ Disallow: /yonetici-bilgi
 Disallow: /feedback
 Disallow: /cv-template
 Disallow: /email_sablonu
-Disallow: /slider-test.html
-Disallow: /slider-test$
 
-# Not: CSS ve JS dosyaları (style.css, slider-test.css, script.js, slider-test.js,
+# Not: CSS ve JS dosyaları (style.css, slider.css, script.js, slider.js,
 # firebase-config.js) bilerek engellenmiyor. Google sayfayı render ederken bunlara
 # erişemezse ana sayfayı stilsiz/eksik görür ve sıralamayı olumsuz etkiler.
 
