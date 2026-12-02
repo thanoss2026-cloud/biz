@@ -276,8 +276,16 @@
                 submitted_at: new Date().toISOString()
             };
 
-            // Save to candidate's feedback node
-            db.ref('site_content/candidates/' + candidateId + '/feedback').push(feedbackData)
+            // Admin'e özel düğüme kaydet (CV linki ile okunamaz).
+            // Geçiş dönemi: yeni veritabanı kuralları henüz yayınlanmadıysa eski konuma yazar;
+            // admin paneli eski konumdakileri otomatik olarak yeni düğüme taşır.
+            db.ref('site_content/candidate_feedback/' + candidateId).push(feedbackData)
+                .catch(err => {
+                    if (err && /permission/i.test(err.code || err.message || '')) {
+                        return db.ref('site_content/candidates/' + candidateId + '/feedback').push(feedbackData);
+                    }
+                    throw err;
+                })
                 .then(() => {
                     document.getElementById('form-container').style.display = 'none';
                     document.getElementById('success-container').style.display = 'block';

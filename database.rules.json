@@ -19,20 +19,23 @@
 
       "candidates": {
         "$candidateId": {
-          ".read": true,
-          "feedback": {
-            "$feedbackId": {
-              ".write": "!data.exists() && newData.exists()",
-              ".validate": "newData.hasChildren(['manager_name', 'technical_score', 'culture_score', 'role_score', 'verdict', 'submitted_at'])",
-              "manager_name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
-              "technical_score": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
-              "culture_score": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
-              "role_score": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
-              "verdict": { ".validate": "newData.isString() && (newData.val() === 'Olumlu (İşe Alalım)' || newData.val() === 'Kararsız (Alternatiflere Bakalım)' || newData.val() === 'Olumsuz (Elendi)')" },
-              "comments": { ".validate": "newData.isString() && newData.val().length <= 3000" },
-              "submitted_at": { ".validate": "newData.isString() && newData.val().length <= 40" },
-              "$other": { ".validate": false }
-            }
+          ".read": true
+        }
+      },
+
+      "candidate_feedback": {
+        "$candidateId": {
+          "$feedbackId": {
+            ".write": "!data.exists() && newData.exists() && root.child('site_content/candidates/' + $candidateId).exists()",
+            ".validate": "auth != null || newData.hasChildren(['manager_name', 'technical_score', 'culture_score', 'role_score', 'verdict', 'submitted_at'])",
+            "manager_name": { ".validate": "auth != null || (newData.isString() && newData.val().length > 0 && newData.val().length <= 100)" },
+            "technical_score": { ".validate": "auth != null || (newData.isNumber() && newData.val() >= 1 && newData.val() <= 5)" },
+            "culture_score": { ".validate": "auth != null || (newData.isNumber() && newData.val() >= 1 && newData.val() <= 5)" },
+            "role_score": { ".validate": "auth != null || (newData.isNumber() && newData.val() >= 1 && newData.val() <= 5)" },
+            "verdict": { ".validate": "auth != null || (newData.isString() && (newData.val() === 'Olumlu (İşe Alalım)' || newData.val() === 'Kararsız (Alternatiflere Bakalım)' || newData.val() === 'Olumsuz (Elendi)'))" },
+            "comments": { ".validate": "auth != null || (newData.isString() && newData.val().length <= 3000)" },
+            "submitted_at": { ".validate": "auth != null || (newData.isString() && newData.val().length <= 40)" },
+            "$other": { ".validate": "auth != null" }
           }
         }
       }

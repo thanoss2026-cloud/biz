@@ -1069,10 +1069,40 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
 
         function loadCandidates() {
             if (!db) return;
-            const container = document.getElementById('cv_candidates_list');
-            
-            db.ref('site_content/candidates').on('value', (snapshot) => {
-                const data = snapshot.val();
+            // Değerlendirmeler artık site_content/candidate_feedback altında (sadece admin okuyabilir).
+            // Eski kayıtlar (candidates/$id/feedback) bir kerelik taşınır.
+            migrateCandidateFeedback();
+            let candidatesData = null;
+            let feedbackData = {};
+            const render = () => renderCandidates(candidatesData, feedbackData);
+            db.ref('site_content/candidates').on('value', (snapshot) => { candidatesData = snapshot.val(); render(); });
+            db.ref('site_content/candidate_feedback').on('value', (snapshot) => { feedbackData = snapshot.val() || {}; render(); });
+        }
+
+        // Eski yapıdaki (herkese açık okunabilen) değerlendirmeleri admin'e özel düğüme taşır.
+        // Aynı push ID'leri kullanıldığı için tekrar çalışması güvenlidir (kopya oluşmaz).
+        function migrateCandidateFeedback() {
+            db.ref('site_content/candidates').once('value').then((snapshot) => {
+                const data = snapshot.val() || {};
+                const updates = {};
+                Object.keys(data).forEach(id => {
+                    const old = data[id] && data[id].feedback;
+                    if (!old || typeof old !== 'object') return;
+                    Object.keys(old).forEach(fid => {
+                        updates['candidate_feedback/' + id + '/' + fid] = old[fid];
+                    });
+                    updates['candidates/' + id + '/feedback'] = null;
+                });
+                if (Object.keys(updates).length) {
+                    db.ref('site_content').update(updates)
+                        .then(() => console.log('Değerlendirmeler taşındı:', Object.keys(updates).length))
+                        .catch(err => console.error('Değerlendirme taşıma hatası:', err));
+                }
+            });
+        }
+
+        function renderCandidates(data, allFeedback) {
+                const container = document.getElementById('cv_candidates_list');
                 container.innerHTML = '';
                 
                 if (!data) {
@@ -1088,8 +1118,10 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     const feedbackUrl = window.location.origin + '/feedback.html?id=' + id;
                     
                     let feedbackHTML = '';
-                    if (c.feedback) {
-                        const feedbacks = Object.values(c.feedback);
+                    // Taşıma tamamlanana kadar eski ve yeni konumu birlikte göster (aynı ID'ler tekilleşir)
+                    const mergedFeedback = { ...((c && c.feedback) || {}), ...((allFeedback && allFeedback[id]) || {}) };
+                    if (Object.keys(mergedFeedback).length) {
+                        const feedbacks = Object.values(mergedFeedback);
                         feedbackHTML = `<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
                             <strong style="color: var(--primary); font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">GELEN DEĞERLENDİRMELER (${feedbacks.length})</strong>`;
                         
@@ -1131,12 +1163,14 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     `;
                     container.appendChild(div);
                 });
-            });
         }
 
         function deleteCandidate(id) {
             if(confirm("Bu adayı ve tüm değerlendirmelerini silmek istediğinize emin misiniz?")) {
-                db.ref('site_content/candidates/' + id).remove();
+                db.ref('site_content').update({
+                    ['candidates/' + id]: null,
+                    ['candidate_feedback/' + id]: null
+                });
             }
         }
 
