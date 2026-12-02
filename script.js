@@ -69,7 +69,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         "gizlilik-politikasi": { tr: "gizlilik-politikasi", en: "privacy-policy" },
         "privacy-policy": { tr: "gizlilik-politikasi", en: "privacy-policy" },
         "kvkk": { tr: "kvkk", en: "gdpr" },
-        "gdpr": { tr: "kvkk", en: "gdpr" }
+        "gdpr": { tr: "kvkk", en: "gdpr" },
+        "sosyal-medya-yonetimi": { tr: "sosyal-medya-yonetimi", en: "social-media-intelligence" },
+        "social-media-intelligence": { tr: "sosyal-medya-yonetimi", en: "social-media-intelligence" }
     };
 
     // --- Multi-Language Support & Cloud Dynamic Content ---
@@ -333,6 +335,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const key = el.getAttribute('data-i18n');
             if (translations[lang] && translations[lang][key]) {
                 let content = translations[lang][key];
+                // <title>: düz metin olarak ayarla ve marka adını koru
+                // (aynı çeviri anahtarı sayfadaki <h1> için de kullanılıyor)
+                if (el.tagName === 'TITLE') {
+                    const text = String(content);
+                    document.title = text.includes('BIZ IT Works') ? text : text + ' | BIZ IT Works';
+                    return;
+                }
                 if (typeof content === 'string') {
                     content = content.replace(/\n/g, '<br>');
                 }

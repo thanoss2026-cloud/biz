@@ -43,7 +43,68 @@
       "permanent": true
     }
   ],
-  "rewrites": [],
+  "rewrites": [
+    {
+      "source": "/anasayfa",
+      "destination": "/"
+    },
+    {
+      "source": "/home",
+      "destination": "/"
+    },
+    {
+      "source": "/hizmetler",
+      "destination": "/hizmetler.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/hizmetler.html"
+    },
+    {
+      "source": "/hakkimizda",
+      "destination": "/hakkimizda.html"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/hakkimizda.html"
+    },
+    {
+      "source": "/iletisim",
+      "destination": "/iletisim.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/iletisim.html"
+    },
+    {
+      "source": "/kullanim-kosullari",
+      "destination": "/kullanim-kosullari.html"
+    },
+    {
+      "source": "/terms-of-use",
+      "destination": "/kullanim-kosullari.html"
+    },
+    {
+      "source": "/gizlilik-politikasi",
+      "destination": "/gizlilik-politikasi.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/gizlilik-politikasi.html"
+    },
+    {
+      "source": "/kvkk",
+      "destination": "/kvkk.html"
+    },
+    {
+      "source": "/gdpr",
+      "destination": "/kvkk.html"
+    },
+    {
+      "source": "/social-media-intelligence",
+      "destination": "/sosyal-medya-yonetimi.html"
+    }
+  ],
   "cleanUrls": true,
   "trailingSlash": false
 }

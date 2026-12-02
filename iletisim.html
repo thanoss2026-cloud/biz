@@ -10,6 +10,12 @@
     <title data-i18n="sub_contact_title">İletişim | BIZ IT Works</title>
     <meta name="description" content="BIZ IT Works ile iletişime geçin. Projeleriniz için teklif alın, teknik ekibimizle görüşün." data-i18n-content="meta_description">
     <meta name="keywords" content="iletişim, biz it works adres, yazılım teklifi al, telefon numarası" data-i18n-content="meta_keywords">
+    <link rel="canonical" href="https://www.bizitworks.com/iletisim">
+    <meta property="og:title" content="İletişim | BIZ IT Works">
+    <meta property="og:description" content="BIZ IT Works ile iletişime geçin. Projeleriniz için teklif alın, teknik ekibimizle görüşün.">
+    <meta property="og:url" content="https://www.bizitworks.com/iletisim">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.bizitworks.com/assets/logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="subpage.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +66,7 @@
                         </div>
                         <div class="info-item">
                             <i class="fas fa-map-marker-alt"></i>
-                            <p><strong data-i18n="label_contact_address">Adres:</strong> <a id="contact-address-link" href="javascript:void(0)" target="_blank"><span data-i18n="contact_address_val">Levent Plaza, No: 42, Kat: 8, Beşiktaş, İstanbul</span></a></p>
+                            <p><strong data-i18n="label_contact_address">Adres:</strong> <a id="contact-address-link" href="javascript:void(0)" target="_blank" rel="noopener noreferrer"><span data-i18n="contact_address_val">Levent Plaza, No: 42, Kat: 8, Beşiktaş, İstanbul</span></a></p>
                         </div>
 
                         <div class="contact-map">
@@ -72,13 +78,13 @@
                     <form class="contact-form" style="padding: 0;">
                         <h2 data-i18n="sub_contact_form_title" style="font-size: 2.2rem; margin-bottom: 2rem; text-transform: uppercase;">Bize Mesaj Gönderin</h2>
                         <div class="form-group">
-                            <input type="text" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
+                            <input type="text" name="name" autocomplete="name" aria-label="Adınız Soyadınız" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
+                            <input type="email" name="email" autocomplete="email" aria-label="E-posta Adresiniz" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
                         </div>
                         <div class="form-group">
-                            <textarea rows="6" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
+                            <textarea name="message" rows="6" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" data-i18n="btn_send" style="width: 100%;">Gönder</button>
                     </form>

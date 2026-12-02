@@ -38,7 +38,7 @@
                     <span class="slide-subtitle">Kurumsal Çözümler</span>
                     <h1 class="slide-title">Outsourcing & Kaynak Yönetimi</h1>
                     <p class="slide-text">Doğru yeteneklerle projelerinizi hızlandırın. İhtiyacınıza uygun esnek ve ölçeklenebilir BT kaynağı çözümleriyle işinize değer katın.</p>
-                    <a href="#" class="slide-btn">Detaylı Bilgi</a>
+                    <a href="hizmetler#dis-kaynak" class="slide-btn">Detaylı Bilgi</a>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                     <span class="slide-subtitle">Geleceğin Teknolojisi</span>
                     <h2 class="slide-title">Yapay Zeka (AI)</h2>
                     <p class="slide-text">Verilerinizi akıllı içgörülere dönüştürün. Üretken yapay zeka ve makine öğrenimi ile süreçlerinizi otomatikleştirip verimliliği artırın.</p>
-                    <a href="#" class="slide-btn">Keşfedin</a>
+                    <a href="hizmetler#yapay-zeka" class="slide-btn">Keşfedin</a>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@
                     <span class="slide-subtitle">Kusursuz Deneyim</span>
                     <h2 class="slide-title">Dijital Deneyim Platformu (DXP)</h2>
                     <p class="slide-text">Müşterilerinize her temas noktasında kişiselleştirilmiş ve bütünleşik dijital deneyimler sunarak marka sadakatini güçlendirin.</p>
-                    <a href="#" class="slide-btn">İnceleyin</a>
+                    <a href="hizmetler#dijital-donusum" class="slide-btn">İnceleyin</a>
                 </div>
             </div>
 
@@ -176,18 +176,18 @@
                         </div>
                         <div class="info-item">
                             <i class="fas fa-map-marker-alt"></i>
-                            <p><strong data-i18n="label_contact_address">Adres:</strong> <a id="contact-address-link" href="javascript:void(0)" target="_blank"><span data-i18n="contact_address_val">Levent Plaza, No: 42, Kat: 8, Beşiktaş, İstanbul</span></a></p>
+                            <p><strong data-i18n="label_contact_address">Adres:</strong> <a id="contact-address-link" href="javascript:void(0)" target="_blank" rel="noopener noreferrer"><span data-i18n="contact_address_val">Levent Plaza, No: 42, Kat: 8, Beşiktaş, İstanbul</span></a></p>
                         </div>
                     </div>
                     <form class="contact-form">
                         <div class="form-group">
-                            <input type="text" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
+                            <input type="text" name="name" autocomplete="name" aria-label="Adınız Soyadınız" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
+                            <input type="email" name="email" autocomplete="email" aria-label="E-posta Adresiniz" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
                         </div>
                         <div class="form-group">
-                            <textarea rows="4" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
+                            <textarea name="message" rows="4" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" data-i18n="btn_send">Gönder</button>
                     </form>
