@@ -54,55 +54,55 @@
     },
     {
       "source": "/hizmetler",
-      "destination": "/hizmetler.html"
+      "destination": "/hizmetler"
     },
     {
       "source": "/services",
-      "destination": "/hizmetler.html"
+      "destination": "/hizmetler"
     },
     {
       "source": "/hakkimizda",
-      "destination": "/hakkimizda.html"
+      "destination": "/hakkimizda"
     },
     {
       "source": "/about-us",
-      "destination": "/hakkimizda.html"
+      "destination": "/hakkimizda"
     },
     {
       "source": "/iletisim",
-      "destination": "/iletisim.html"
+      "destination": "/iletisim"
     },
     {
       "source": "/contact",
-      "destination": "/iletisim.html"
+      "destination": "/iletisim"
     },
     {
       "source": "/kullanim-kosullari",
-      "destination": "/kullanim-kosullari.html"
+      "destination": "/kullanim-kosullari"
     },
     {
       "source": "/terms-of-use",
-      "destination": "/kullanim-kosullari.html"
+      "destination": "/kullanim-kosullari"
     },
     {
       "source": "/gizlilik-politikasi",
-      "destination": "/gizlilik-politikasi.html"
+      "destination": "/gizlilik-politikasi"
     },
     {
       "source": "/privacy-policy",
-      "destination": "/gizlilik-politikasi.html"
+      "destination": "/gizlilik-politikasi"
     },
     {
       "source": "/kvkk",
-      "destination": "/kvkk.html"
+      "destination": "/kvkk"
     },
     {
       "source": "/gdpr",
-      "destination": "/kvkk.html"
+      "destination": "/kvkk"
     },
     {
       "source": "/social-media-intelligence",
-      "destination": "/sosyal-medya-yonetimi.html"
+      "destination": "/sosyal-medya-yonetimi"
     }
   ],
   "cleanUrls": true,
