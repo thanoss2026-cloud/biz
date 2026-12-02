@@ -123,6 +123,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             btn_send: "Gönder",
             form_sending: "Gönderiliyor...",
             form_success: "Mesajınız başarıyla gönderildi! Sizinle en kısa sürede iletişime geçeceğiz.",
+            form_kvkk_note: "Kişisel verilerinizin nasıl işlendiğini <a href=\"kvkk\" style=\"color: inherit; text-decoration: underline;\">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.",
+            form_error: "Mesajınız şu anda gönderilemedi. Lütfen tekrar deneyin veya bize doğrudan e-posta gönderin:",
             footer_copy: "© 2026 BIZ IT Works. Tüm hakları saklıdır.",
             footer_terms: "Kullanım Koşulları",
             footer_privacy: "Gizlilik Politikası",
@@ -229,6 +231,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             btn_send: "Send",
             form_sending: "Sending...",
             form_success: "Your message has been sent successfully! We will get in touch with you shortly.",
+            form_kvkk_note: "You can find out how your personal data is processed in our <a href=\"gdpr\" style=\"color: inherit; text-decoration: underline;\">Privacy Notice</a>.",
+            form_error: "Your message could not be sent right now. Please try again or email us directly:",
             footer_copy: "© 2026 BIZ IT Works. All rights reserved.",
             footer_terms: "Terms of Use",
             footer_privacy: "Privacy Policy",
@@ -409,22 +413,87 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // Form submission
+    // --- İletişim formu: mesajlar FormSubmit üzerinden hr@bizitworks.com adresine e-posta olarak gider ---
+    // Not: FormSubmit ilk gönderimde hr@ adresine bir "Activate Form" e-postası yollar;
+    // o e-postadaki butona tıklanana kadar mesajlar iletilmez.
+    const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/hr@bizitworks.com';
+    const CONTACT_FALLBACK_EMAIL = 'hr@bizitworks.com';
+
     const form = document.querySelector('.contact-form');
     if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const lang = localStorage.getItem('preferred_lang') || 'tr';
-            const btn = form.querySelector('button');
-            btn.innerText = translations[lang].form_sending;
-            btn.disabled = true;
+        // Sonuç mesajı alanı (ekran okuyucular için aria-live)
+        const status = document.createElement('p');
+        status.className = 'form-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.style.cssText = 'margin-top: 1rem; font-size: 0.95rem; display: none;';
+        form.appendChild(status);
 
-            setTimeout(() => {
-                alert(translations[lang].form_success);
+        const showStatus = (type, text, withMailLink) => {
+            status.textContent = text;
+            status.style.display = 'block';
+            status.style.color = type === 'ok' ? '#16a34a' : '#dc2626';
+            if (withMailLink) {
+                status.appendChild(document.createTextNode(' '));
+                const a = document.createElement('a');
+                a.href = 'mailto:' + CONTACT_FALLBACK_EMAIL;
+                a.textContent = CONTACT_FALLBACK_EMAIL;
+                a.style.color = 'inherit';
+                a.style.textDecoration = 'underline';
+                status.appendChild(a);
+            }
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const lang = localStorage.getItem('preferred_lang') === 'en' ? 'en' : 'tr';
+            const t = translations[lang] || defaultTranslations[lang];
+            const btn = form.querySelector('button[type="submit"], button');
+
+            const val = n => (form.querySelector(`[name="${n}"]`)?.value || '').trim();
+            const name = val('name'), email = val('email'), message = val('message');
+
+            // Spam tuzağı: gerçek kullanıcılar bu gizli alanı görmez/doldurmaz
+            if (val('_honey')) {
                 form.reset();
-                btn.innerText = translations[lang].btn_send;
+                showStatus('ok', t.form_success);
+                return;
+            }
+            if (!name || !email || !message) return; // tarayıcı "required" doğrulaması zaten uyarır
+
+            btn.innerText = t.form_sending;
+            btn.disabled = true;
+            status.style.display = 'none';
+
+            try {
+                const res = await fetch(CONTACT_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        message: message,
+                        page: location.pathname,
+                        _subject: 'bizitworks.com İletişim Formu: ' + name,
+                        _replyto: email,
+                        _template: 'table',
+                        _captcha: 'false'
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !(data.success === true || data.success === 'true')) {
+                    throw new Error(data.message || ('HTTP ' + res.status));
+                }
+                form.reset();
+                showStatus('ok', t.form_success);
+            } catch (err) {
+                console.error('İletişim formu gönderilemedi:', err);
+                // Form temizlenmez; kullanıcı yazdığını kaybetmez
+                showStatus('error', t.form_error, true);
+            } finally {
+                btn.innerText = t.btn_send;
                 btn.disabled = false;
-            }, 1000);
+            }
         });
     }
 });

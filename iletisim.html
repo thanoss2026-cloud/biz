@@ -68,17 +68,22 @@
                     </div>
 
                     <form class="contact-form" style="padding: 0;">
+                        <!-- Spam tuzağı (honeypot): gerçek kullanıcılar görmez -->
+                        <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                            <label>Bu alanı boş bırakın <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+                        </div>
                         <h2 data-i18n="sub_contact_form_title" style="font-size: 2.2rem; margin-bottom: 2rem; text-transform: uppercase;">Bize Mesaj Gönderin</h2>
                         <div class="form-group">
-                            <input type="text" name="name" autocomplete="name" aria-label="Adınız Soyadınız" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
+                            <input type="text" name="name" maxlength="100" autocomplete="name" aria-label="Adınız Soyadınız" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" autocomplete="email" aria-label="E-posta Adresiniz" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
+                            <input type="email" name="email" maxlength="150" autocomplete="email" aria-label="E-posta Adresiniz" placeholder="E-posta Adresiniz" required data-i18n-placeholder="form_email">
                         </div>
                         <div class="form-group">
-                            <textarea name="message" rows="6" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
+                            <textarea name="message" maxlength="5000" rows="6" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" data-i18n="btn_send" style="width: 100%;">Gönder</button>
+                        <p class="form-note" style="margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.8;" data-i18n="form_kvkk_note">Kişisel verilerinizin nasıl işlendiğini <a href="kvkk" style="color: inherit; text-decoration: underline;">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.</p>
                     </form>
                 </div>
             </div>
