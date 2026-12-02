@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Sayfa Bulunamadı | BIZ IT Works</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: radial-gradient(circle at 30% 20%, #1e293b 0%, #0b1120 70%);
+            color: #f1f5f9;
+            padding: 24px;
+            text-align: center;
+        }
+        main { max-width: 520px; }
+        .logo img { height: 48px; width: auto; }
+        .code { font-size: clamp(4rem, 18vw, 7rem); font-weight: 700; line-height: 1; margin: 1.5rem 0 0.5rem; color: #38bdf8; }
+        h1 { font-size: 1.6rem; margin: 0 0 0.75rem; }
+        p { color: #cbd5e1; margin: 0 0 1.75rem; line-height: 1.6; }
+        nav { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+        nav a {
+            display: inline-flex; align-items: center; min-height: 44px;
+            padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+            border: 1px solid rgba(255,255,255,.35); color: #f1f5f9; background: transparent;
+        }
+        nav a.primary { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+        nav a:hover { filter: brightness(0.97); }
+        nav a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+        .en { margin-top: 2rem; font-size: 0.9rem; color: #94a3b8; }
+        .en a { color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="/" class="logo"><img src="/assets/logo-sm.webp" alt="BIZ IT Works"></a>
+        <div class="code" aria-hidden="true">404</div>
+        <h1>Aradığınız sayfa bulunamadı</h1>
+        <p>Sayfa taşınmış veya kaldırılmış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.</p>
+        <nav aria-label="Sayfalar">
+            <a href="/" class="primary">Ana Sayfa</a>
+            <a href="/hizmetler">Hizmetler</a>
+            <a href="/iletisim">İletişim</a>
+        </nav>
+        <p class="en" lang="en">Page not found. <a href="/home">Go to the homepage</a>.</p>
+    </main>
+</body>
+</html>

@@ -28,9 +28,9 @@
     <header id="header">
         <nav class="container">
             <a href="anasayfa" class="logo">
-                <img src="assets/logo.png" alt="BIZ IT Works">
+                <img src="assets/logo-sm.webp" alt="BIZ IT Works">
             </a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="main-nav">
                 <li><a href="anasayfa" data-i18n="nav_home">Ana Sayfa</a></li>
                 <li class="dropdown">
                     <a href="#" data-i18n="nav_products">Ürünlerimiz <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
@@ -41,14 +41,20 @@
                 <li><a href="hizmetler" data-i18n="nav_services">Hizmetler</a></li>
                 <li><a href="hakkimizda" data-i18n="nav_about">Hakkımızda</a></li>
                 <li><a href="iletisim" data-i18n="nav_contact">İletişim</a></li>
+                <!-- Sadece mobil menüde görünür (üst çubuk mobilde gizli olduğu için) -->
+                <li class="mobile-only mobile-lang" aria-label="Dil / Language">
+                    <span class="lang-option" data-lang="tr" role="button" tabindex="0"><img src="https://flagcdn.com/w20/tr.png" alt=""> Türkçe</span>
+                    <span class="lang-option" data-lang="en" role="button" tabindex="0"><img src="https://flagcdn.com/w20/gb.png" alt=""> English</span>
+                </li>
+                <li class="mobile-only"><a href="iletisim" class="btn btn-primary" data-i18n="btn_get_quote">Teklif Al</a></li>
             </ul>
             <div class="nav-cta">
-                <a href="#contact" class="btn btn-primary" data-i18n="btn_get_quote">Teklif Al</a>
+                <a href="iletisim" class="btn btn-primary" data-i18n="btn_get_quote">Teklif Al</a>
             </div>
-            <div class="menu-toggle">
+            <button type="button" class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="main-nav">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </nav>
     </header>

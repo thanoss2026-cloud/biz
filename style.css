@@ -185,6 +185,10 @@ header.scrolled .nav-links a {
     z-index: 1000;
 }
 
+/* Mobil menüye özel öğeler (dil seçimi, Teklif Al) ve hamburger butonu masaüstünde gizli */
+.nav-links .mobile-only { display: none; }
+.menu-toggle { display: none; }
+
 .nav-links li.dropdown:hover .dropdown-menu {
     opacity: 1;
     visibility: visible;
@@ -315,8 +319,8 @@ header.scrolled .nav-links a {
 .lang-btn {
     background: transparent;
     border: none;
-    color: #ffffff;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    /* Üst çubuk beyaz zeminli; beyaz yazı okunmuyordu */
+    color: var(--top-bar-text);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -702,20 +706,54 @@ footer {
         gap: 1.5rem;
         border-bottom: 1px solid var(--glass-border);
     }
-    .nav-links.active { display: flex; }
+    .nav-links.active { display: flex; max-height: calc(100vh - 80px); overflow-y: auto; box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    .nav-links.active a { color: var(--text-main); text-shadow: none; }
+    .nav-links.active a.btn { color: #ffffff; display: inline-flex; justify-content: center; }
+    .nav-links.active .dropdown-menu a { font-size: 0.9rem; color: var(--text-main); }
     .nav-cta { display: none; }
     .menu-toggle {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         gap: 5px;
         cursor: pointer;
+        /* <button> varsayılan stillerini sıfırla; dokunma alanı en az 44px */
+        background: none;
+        border: 0;
+        padding: 10px;
+        margin: -10px;
+        min-width: 44px;
+        min-height: 44px;
     }
+    .menu-toggle:focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; border-radius: 4px; }
     .menu-toggle span {
         width: 25px;
         height: 3px;
         background: var(--text-main);
         transition: 0.3s;
     }
+    /* Açıkken hamburger -> X */
+    .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    /* Mobilde alt menü hover beklemeden düz liste olarak görünsün */
+    .nav-links .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        min-width: 0;
+        background: transparent;
+        padding: 0.5rem 0 0 1rem;
+    }
+    .nav-links .dropdown-menu a { padding: 6px 0; }
+    .nav-links li.dropdown > a .fa-chevron-down { display: none; }
+    .nav-links .mobile-only { display: block; }
+    .mobile-lang { display: flex !important; gap: 0.75rem; flex-wrap: wrap; padding-top: 0.5rem; border-top: 1px solid var(--glass-border); }
+    .mobile-lang .lang-option { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--glass-border); border-radius: 6px; cursor: pointer; min-height: 40px; }
+    .mobile-lang .lang-option.active { border-color: var(--primary, #0ea5e9); font-weight: 600; }
     .hero h1 { font-size: 3rem; }
     .about-wrapper, .contact-box { grid-template-columns: 1fr; }
     .contact-info { border-right: none; border-bottom: 1px solid var(--glass-border); padding: 3rem; }

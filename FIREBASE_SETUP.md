@@ -15,30 +15,13 @@ Sitenizi tüm dünyada canlı olarak güncelleyebilmek ve güvenliğini sağlama
 4. **"Users"** sekmesine geçin ve **"Add user"** diyerek kendiniz için bir email ve şifre belirleyin. Bu bilgilerle Admin Paneline giriş yapacaksınız.
 
 ### 3. Veritabanı Güvenlik Kuralları
-Veritabanınızın çalınmasını veya başkaları tarafından değiştirilmesini engellemek için:
-1. **"Realtime Database"** bölümüne gidin.
-2. **"Rules"** sekmesine tıklayın.
-3. Aşağıdaki kodu mevcut kodun yerine yapıştırın ve **"Publish"** deyin:
+Güncel kurallar projedeki **`database.rules.json`** dosyasındadır. Kuralları değiştirdiğinizde:
+1. **"Realtime Database"** → **"Rules"** sekmesine gidin.
+2. Editördeki metnin tamamını silin, `database.rules.json` dosyasının içeriğini yapıştırın ve **"Publish"** deyin.
 
-```json
-{
-  "rules": {
-    "site_content": {
-      ".read": true,
-      ".write": "auth != null",
-      "candidates": {
-        ".read": true,
-        ".write": "auth != null",
-        "$candidateId": {
-          "feedback": {
-            ".write": true
-          }
-        }
-      }
-    }
-  }
-}
-```
+> ⚠️ Bu rehberin eski sürümündeki kurallar (`site_content` için `".read": true`) aday verilerini herkese açık hale getiriyordu. O kuralları kullanmayın.
+
+Özet: Ziyaretçiler yalnızca site içeriğini (`tr`, `en`) ve linki bilinen tekil kayıtları (hoş geldin, yönetici, CV) okuyabilir. Aday listesi ve değerlendirmeler (`candidate_feedback`) yalnızca giriş yapmış yöneticiye açıktır. Değerlendirme formu sadece belirli alanlarla, yeni kayıt ekleyebilir.
 
 ### 4. API Anahtarlarını Uygulamaya Ekleme
 1. Project Settings (dişli ikon) -> Web Uygulaması simgesine tıklayın.
@@ -46,4 +29,4 @@ Veritabanınızın çalınmasını veya başkaları tarafından değiştirilmesi
 3. Projedeki `firebase-config.js` dosyasına bu değerleri yapıştırın.
 
 ---
-**Güvenlik Notu:** Bu ayarlar yapıldıktan sonra sitenizdeki yazıları sadece oluşturduğunuz kullanıcı ile giriş yaparak değiştirebilirsiniz. Ziyaretçiler sadece okuma yapabilir.
+**Güvenlik Notu:** Bu ayarlar yapıldıktan sonra sitenizdeki yazıları sadece oluşturduğunuz kullanıcı ile giriş yaparak değiştirebilirsiniz.

@@ -1,0 +1,10 @@
+# Repoda kalsın ama siteye yayınlanmasın
+README.md
+FIREBASE_SETUP.md
+database.rules.json
+server.js
+.gitignore
+
+# Kullanılmayan büyük kaynak görseller (sitede assets/logo-sm.webp ve assets/logo.png kullanılıyor)
+Biz Logo_pages-to-jpg-0001.jpg
+assets/logo.jpg

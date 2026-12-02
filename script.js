@@ -18,6 +18,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     const header = document.getElementById('header');
     const reveals = document.querySelectorAll('.reveal');
 
+    // --- Mobil menü (hamburger) ---
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuToggle && navLinks) {
+        const setMenu = (open) => {
+            navLinks.classList.toggle('active', open);
+            menuToggle.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+        };
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenu(!navLinks.classList.contains('active'));
+        });
+        // Link seçilince, dışarı tıklanınca veya Escape ile kapat
+        navLinks.addEventListener('click', (e) => {
+            const a = e.target.closest('a');
+            if (a && a.getAttribute('href') !== '#') setMenu(false);
+        });
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) { setMenu(false); menuToggle.focus(); }
+        });
+        // Masaüstü genişliğine geçilirse menüyü sıfırla
+        window.matchMedia('(min-width: 992px)').addEventListener('change', (mq) => { if (mq.matches) setMenu(false); });
+        // "Ürünlerimiz" gibi alt menü başlıkları (href="#") sayfayı yukarı kaydırmasın
+        navLinks.querySelectorAll('li.dropdown > a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    }
+
     // Header scroll background and position
     window.addEventListener('scroll', () => {
         if (window.scrollY > 38) { // Top bar height
@@ -400,6 +431,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Language switcher event listeners
     document.querySelectorAll('.lang-option').forEach(opt => {
+        // Klavye ile seçilebilsin (mobil menüdeki seçenekler role="button")
+        opt.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.click(); }
+        });
         opt.addEventListener('click', () => {
             const lang = opt.getAttribute('data-lang');
             setLanguage(lang);
