@@ -1,8 +1,8 @@
-/* Ana sayfa slider: solda mor zeminde metin, sağda fotoğraf */
+/* Ana sayfa slider: solda beyaz zeminde metin, sağda fotoğraf */
 .hero-slider {
     position: relative; overflow: hidden;
     height: clamp(560px, calc(100vh - 122px), 820px);
-    background: var(--purple); color: var(--white);
+    background: var(--white); color: var(--navy);
 }
 .slide {
     position: absolute; inset: 0; z-index: 1;
@@ -10,7 +10,7 @@
     opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 .slide.active { opacity: 1; visibility: visible; z-index: 2; }
-.slide-bg { position: relative; isolation: isolate; grid-column: 2; grid-row: 1; background-color: var(--purple); background-size: cover; background-position: center; }
+.slide-bg { position: relative; isolation: isolate; grid-column: 2; grid-row: 1; background-color: var(--tint); background-size: cover; background-position: center; }
 .slide-content {
     grid-column: 1; grid-row: 1;
     display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
@@ -18,7 +18,7 @@
 }
 /* Giden slaytın metni hemen kaybolur; geçişte iki metin üst üste binmez */
 .slide:not(.active) .slide-content { visibility: hidden; }
-.slide-subtitle { font-size: 1.2rem; font-weight: 500; color: var(--yellow); margin-bottom: 1rem; }
+.slide-subtitle { font-size: 1.2rem; font-weight: 500; color: var(--purple); margin-bottom: 1rem; }
 .slide-title { font-size: clamp(2.4rem, 4.9vw, 4.75rem); margin-bottom: 1.5rem; }
 .slide-text { font-size: 1.3rem; max-width: 34ch; margin-bottom: 2.25rem; }
 .slide-btn {
@@ -36,7 +36,7 @@
 .slider-indicators { position: absolute; left: var(--gutter); bottom: 1.5rem; z-index: 10; display: flex; gap: 0.6rem; }
 /* Çizgi ince, tıklama alanı 24px */
 .indicator { width: 44px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.indicator::before { content: ''; display: block; height: 4px; background: var(--purple-line); }
+.indicator::before { content: ''; display: block; height: 4px; background: var(--lilac); }
 .indicator.active::before { background: var(--yellow); }
 
 @media (max-width: 991px) {
