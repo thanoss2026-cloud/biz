@@ -1,0 +1,67 @@
+/* Ana sayfa slider: solda mor zeminde metin, sağda mor tonlu fotoğraf */
+.hero-slider {
+    position: relative; overflow: hidden;
+    height: clamp(560px, calc(100vh - 122px), 820px);
+    background: var(--purple); color: var(--white);
+}
+.slide {
+    position: absolute; inset: 0; z-index: 1;
+    display: grid; grid-template-columns: 58fr 42fr;
+    opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.slide.active { opacity: 1; visibility: visible; z-index: 2; }
+.slide-bg { grid-column: 2; grid-row: 1; background-color: var(--purple); background-size: cover; background-position: center; background-blend-mode: luminosity; }
+.slide-content {
+    grid-column: 1; grid-row: 1;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 2rem 3rem 5rem var(--gutter);
+}
+/* Giden slaytın metni hemen kaybolur; geçişte iki metin üst üste binmez */
+.slide:not(.active) .slide-content { visibility: hidden; }
+.slide-subtitle { font-size: 1.2rem; font-weight: 500; color: var(--yellow); margin-bottom: 1rem; }
+.slide-title { font-size: clamp(2.4rem, 4.9vw, 4.75rem); margin-bottom: 1.5rem; }
+.slide-text { font-size: 1.3rem; max-width: 34ch; margin-bottom: 2.25rem; }
+.slide-btn {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 0.8rem 2.25rem;
+    background: var(--yellow); color: var(--navy); border-radius: 2px; font-size: 1.05rem; font-weight: 500;
+}
+.slide-btn:hover { background: var(--yellow-dark); }
+
+.slider-controls { position: absolute; right: 0; bottom: 0; z-index: 10; display: flex; }
+.control-btn { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border: 0; background: var(--white); color: var(--navy); cursor: pointer; transition: background-color 0.2s; }
+.control-btn + .control-btn { border-left: 1px solid var(--lilac); }
+.control-btn:hover { background: var(--yellow); }
+.control-btn:focus-visible { outline-offset: -5px; outline-color: var(--purple); }
+
+.slider-indicators { position: absolute; left: var(--gutter); bottom: 1.5rem; z-index: 10; display: flex; gap: 0.6rem; }
+/* Çizgi ince, tıklama alanı 24px */
+.indicator { width: 44px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.indicator::before { content: ''; display: block; height: 4px; background: var(--purple-line); }
+.indicator.active::before { background: var(--yellow); }
+
+@media (max-width: 991px) {
+    .hero-slider { height: clamp(600px, calc(100dvh - 72px), 760px); }
+    .slide { grid-template-columns: 1fr; grid-template-rows: 36% 64%; }
+    .slide-bg { grid-column: 1; grid-row: 1; }
+    .slide-content { grid-row: 2; padding: 1.5rem var(--gutter) 4rem; }
+    .slide-subtitle { font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .slide-title { font-size: clamp(2rem, 8.6vw, 3.5rem); margin-bottom: 1rem; }
+    .slide-text { font-size: 1.1rem; margin-bottom: 1.5rem; }
+    .slider-controls { display: none; }
+}
+
+/* --- Slide arka planları (ekran boyutuna göre farklı çözünürlük) --- */
+.slide-bg-1 { background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80'); }
+.slide-bg-2 { background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1920&q=80'); }
+.slide-bg-3 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80'); }
+@media (max-width: 1280px) {
+    .slide-bg-1 { background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1280&q=75'); }
+    .slide-bg-2 { background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1280&q=75'); }
+    .slide-bg-3 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1280&q=75'); }
+}
+/* Mobil: dikey ekran için dikey kırpım (yatay görsel büyütülünce bulanıklaşıyordu) */
+@media (max-width: 768px) {
+    .slide-bg-1 { background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&h=1500&q=70'); }
+    .slide-bg-2 { background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&h=1500&q=70'); }
+    .slide-bg-3 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&h=1500&q=70'); }
+}

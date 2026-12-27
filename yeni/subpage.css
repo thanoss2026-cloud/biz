@@ -1,0 +1,45 @@
+/* Alt sayfalar: mor başlık bandı, beyaz ve mor bölümler */
+.subpage-hero { padding-block: clamp(3.5rem, 7vw, 6.5rem); background: var(--purple); color: var(--white); }
+.subpage-hero .container { display: flex; flex-direction: column; align-items: flex-start; }
+.subpage-hero h1 { font-size: clamp(2.2rem, 5.6vw, 5rem); margin-bottom: 1rem; overflow-wrap: anywhere; }
+.subpage-hero .container > p { font-size: 1.3rem; max-width: 46ch; }
+.breadcrumbs { order: -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; font-family: var(--font-micro); font-weight: 800; }
+.breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.breadcrumbs .current { color: var(--yellow); }
+
+.subpage-content { padding-block: var(--section); }
+.subpage-content.on-purple { background: var(--purple); color: var(--white); }
+
+/* Çizgiyle ayrılan metin blokları */
+.text-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(2.5rem, 4vw, 4rem); }
+.text-block { scroll-margin-top: 110px; padding-top: 1.5rem; border-top: 1px solid var(--lilac); }
+.on-purple .text-block { border-top-color: var(--purple-line); }
+.text-block h3 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.text-block:target { border-top: 4px solid var(--yellow); }
+
+.approach { margin-top: var(--section); padding: clamp(2rem, 5vw, 4.5rem); background: var(--purple); color: var(--white); }
+.approach h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+.approach p { font-size: 1.15rem; max-width: 75ch; }
+
+/* --- Yasal metinler --- */
+.policy-box { max-width: 78ch; font-size: 1.1rem; line-height: 1.6; }
+.policy-box h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin: 3rem 0 1rem; }
+.policy-box h2:first-child { margin-top: 0; }
+.policy-box p, .policy-box ul { margin-bottom: 1.25rem; }
+.policy-box ul { padding-left: 1.4rem; list-style: square; }
+.policy-box li { margin-bottom: 0.5rem; }
+.policy-box a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- İletişim sayfası --- */
+.contact-grid-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+.contact-grid-wrapper h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1.25rem; }
+.contact-grid-wrapper .contact-form { padding: 0; }
+.contact-grid-wrapper .contact-form .btn { width: 100%; }
+.contact-grid-wrapper .info-item { border-top-color: var(--lilac); }
+.contact-grid-wrapper .info-item i { color: var(--purple); }
+.contact-map { height: 320px; margin-top: 1.5rem; border: 1px solid var(--lilac); }
+.contact-map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1); }
+
+@media (max-width: 991px) {
+    .contact-grid-wrapper { grid-template-columns: 1fr; }
+}
