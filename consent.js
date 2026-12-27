@@ -126,7 +126,7 @@
         p.id = 'biz-consent-body';
         p.textContent = t.body + ' ';
         var a = document.createElement('a');
-        a.href = '/gizlilik-politikasi#cerezler';
+        a.href = lang() === 'en' ? '/privacy-policy#cookies' : '/gizlilik-politikasi#cerezler';
         a.textContent = t.more;
         p.appendChild(a);
 
