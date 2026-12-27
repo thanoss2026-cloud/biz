@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/yeni/:path*",
+      "source": "/old/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -50,6 +50,16 @@
       "source": "/slider-test.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/yeni",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/yeni/:path*",
+      "destination": "/:path*",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -114,40 +124,40 @@
       "destination": "/sosyal-medya-yonetimi"
     },
     {
-      "source": "/yeni/anasayfa",
-      "destination": "/yeni"
+      "source": "/old/anasayfa",
+      "destination": "/old"
     },
     {
-      "source": "/yeni/home",
-      "destination": "/yeni"
+      "source": "/old/home",
+      "destination": "/old"
     },
     {
-      "source": "/yeni/services",
-      "destination": "/yeni/hizmetler"
+      "source": "/old/services",
+      "destination": "/old/hizmetler"
     },
     {
-      "source": "/yeni/about-us",
-      "destination": "/yeni/hakkimizda"
+      "source": "/old/about-us",
+      "destination": "/old/hakkimizda"
     },
     {
-      "source": "/yeni/contact",
-      "destination": "/yeni/iletisim"
+      "source": "/old/contact",
+      "destination": "/old/iletisim"
     },
     {
-      "source": "/yeni/terms-of-use",
-      "destination": "/yeni/kullanim-kosullari"
+      "source": "/old/terms-of-use",
+      "destination": "/old/kullanim-kosullari"
     },
     {
-      "source": "/yeni/privacy-policy",
-      "destination": "/yeni/gizlilik-politikasi"
+      "source": "/old/privacy-policy",
+      "destination": "/old/gizlilik-politikasi"
     },
     {
-      "source": "/yeni/gdpr",
-      "destination": "/yeni/kvkk"
+      "source": "/old/gdpr",
+      "destination": "/old/kvkk"
     },
     {
-      "source": "/yeni/social-media-intelligence",
-      "destination": "/yeni/sosyal-medya-yonetimi"
+      "source": "/old/social-media-intelligence",
+      "destination": "/old/sosyal-medya-yonetimi"
     }
   ],
   "cleanUrls": true,

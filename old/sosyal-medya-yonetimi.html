@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <base href="/yeni/">
+    <base href="/old/">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -15,10 +15,12 @@
     <meta property="og:url" content="https://www.bizitworks.com/sosyal-medya-yonetimi">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.bizitworks.com/assets/logo.png">
-    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="subpage.css">
     <link rel="stylesheet" href="sosyal-medya-yonetimi.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="consent.js" defer></script>
 </head>
@@ -27,55 +29,67 @@
     <div id="header-placeholder"></div>
 
     <!-- MAIN CONTENT -->
-    <main lang="tr">
-        <section class="subpage-hero">
-            <div class="container">
-                <h1>Algıyı İzliyor, Yönetiyor, Güçlendiriyoruz</h1>
-                <p>İzleme, analiz, müdahale ve raporlamayı tek platformda, SMI-Biz'de buluşturuyoruz.</p>
-                <div class="breadcrumbs">
-                    <a href="anasayfa">Ana Sayfa</a>
-                    <span aria-hidden="true">/</span>
-                    <span>Ürünlerimiz</span>
-                    <span aria-hidden="true">/</span>
-                    <span class="current">Sosyal Medya Yönetimi</span>
-                </div>
+    <main class="products-test-section">
+        <div class="products-container">
+            
+            <div class="breadcrumbs" style="display: flex; gap: 0.5rem; color: #8C93B3; font-size: 0.9rem; margin-bottom: 2rem; font-weight: 500;">
+                <a href="anasayfa" style="color: #8C93B3; transition: 0.3s;">Ana Sayfa</a>
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                <span style="color: #8C93B3;">Ürünlerimiz</span>
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                <span class="current" style="color: #00D2FF;">Social Media Intelligence / Sosyal Medya Yönetimi</span>
             </div>
-        </section>
 
-        <section class="subpage-content">
-            <div class="container text-grid">
-                <div class="text-block">
+            <div class="pill-header">SOCIAL MEDIA INTELLIGENCE / SOSYAL MEDYA YÖNETİMİ</div>
+            
+            <h1 class="products-title">Algıyı İzliyor, Yönetiyor, Güçlendiriyoruz</h1>
+            
+            <p class="products-desc">
+                Bir markanın dijital ortamlardaki algısını planlı şekilde izleme, yönetme ve iyileştirme süreci — izleme, analiz, müdahale ve raporlamayı tek platformda (SMI-Biz) buluşturuyoruz.
+            </p>
+
+            <div class="products-grid">
+                <!-- Card 1 -->
+                <div class="product-card">
                     <h3>Monitoring & Erken Uyarı</h3>
                     <p>Tüm dijital kanallarda 7/24 marka takibi; olumlu/olumsuz içerikler ayrıştırılır, riskli sinyaller erken tespit edilir.</p>
                 </div>
-                <div class="text-block">
+                
+                <!-- Card 2 -->
+                <div class="product-card">
                     <h3>Social Listening</h3>
                     <p>AI destekli analitik (Talkwalker): geniş dijital kapsam, rakip analizi, Share of Voice ve sentiment kıyaslaması.</p>
                 </div>
-                <div class="text-block">
+
+                <!-- Card 3 -->
+                <div class="product-card">
                     <h3>Influencer Marketing</h3>
                     <p>Nano ve mikro influencer'larla yüksek etkileşim; arkadaş tavsiyesi etkisi, güven ve daha iyi ROI.</p>
                 </div>
-                <div class="text-block">
+
+                <!-- Card 4 -->
+                <div class="product-card">
                     <h3>Kriz Yönetimi</h3>
                     <p>15 dk'da ilk müdahale; eskalasyon matrisi, onaylı mesaj şablonları ve pozitif yorumla dengeleme.</p>
                 </div>
-                <div class="text-block">
+
+                <!-- Card 5 -->
+                <div class="product-card">
                     <h3>Moderasyon & Topluluk</h3>
                     <p>Empatik, marka tonuna uygun iletişimle hızlı geri dönüş; negatif algıyı sadakate dönüştürme.</p>
                 </div>
-                <div class="text-block">
+
+                <!-- Card 6 -->
+                <div class="product-card">
                     <h3>Seeding</h3>
                     <p>Doğru mesajı doğru platformlarda doğal kullanıcı diliyle yayma; bilinirlik, güven ve karar etkisi.</p>
                 </div>
             </div>
-        </section>
 
-        <section class="products-stats">
-            <div class="container">
-                <div class="products-stats-bar">
+            <!-- Stats Bar -->
+            <div class="products-stats-bar">
                 <div class="stat-item">
-                    <span>15 dk</span> ilk yanıt, 24 saatte tam çözüm (SLA)
+                    <span>SLA:</span> İlk yanıt 15 dk · Tam çözüm 24 saat
                 </div>
                 <div class="stat-item">
                     <span>%70+</span> nano & mikro influencer
@@ -87,8 +101,8 @@
                     <span>7/24</span> AI destekli izleme
                 </div>
             </div>
-            </div>
-        </section>
+
+        </div>
     </main>
 
     <!-- FOOTER -->

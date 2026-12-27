@@ -13,12 +13,19 @@ const MIME_TYPES = {
     '.jpeg': 'image/jpeg',
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon'
+    '.ico': 'image/x-icon',
+    '.webp': 'image/webp',
+    '.woff2': 'font/woff2'
 };
+
+// Canlıdaki (Vercel) temiz adresler ve yönlendirmeler yerelde de çalışsın
+const REWRITES = Object.fromEntries(require('./vercel.json').rewrites.map(r => [r.source, r.destination]));
 
 const server = http.createServer((req, res) => {
     let reqUrl = req.url.split('?')[0];
+    reqUrl = REWRITES[reqUrl] || reqUrl;
     if (reqUrl === '/' || reqUrl === '') reqUrl = '/index.html';
+    if (!path.extname(reqUrl)) reqUrl += '.html';
     
     let filePath = path.join(__dirname, reqUrl);
     

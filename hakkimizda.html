@@ -16,11 +16,9 @@
     <meta property="og:url" content="https://www.bizitworks.com/hakkimizda">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.bizitworks.com/assets/logo.png">
+    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="subpage.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script src="/consent.js" defer></script>
@@ -35,7 +33,7 @@
                 <p data-i18n="sub_about_subtitle">Teknoloji ortağınız olarak hikayemiz, vizyonumuz ve değerlerimiz.</p>
                 <div class="breadcrumbs">
                     <a href="anasayfa" data-i18n="nav_home">Ana Sayfa</a>
-                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span aria-hidden="true">/</span>
                     <span class="current" data-i18n="sub_about_title">Hakkımızda</span>
                 </div>
             </div>
@@ -43,7 +41,7 @@
 
         <section class="subpage-content">
             <div class="container">
-                <div class="about-wrapper" style="margin-bottom: 8rem;">
+                <div class="about-wrapper">
                     <div class="about-content reveal active">
                         <h2 data-i18n="about_title">Neden <span class="gradient-text">BIZ IT Works</span>?</h2>
                         <p data-i18n="sub_about_hero_p">BIZ IT Works olarak, işletmelerin teknolojik dönüşümlerini hızlandırmak için yenilikçi, sürdürülebilir ve yüksek performanslı yazılım outsourcing çözümleri sunuyoruz.</p>
@@ -56,36 +54,44 @@
                     </div>
                 </div>
 
-                <div class="services-grid" style="margin-bottom: 8rem;">
-                    <div class="subpage-card reveal active">
-                        <div class="card-icon"><i class="fas fa-eye"></i></div>
+                </div>
+        </section>
+
+        <section class="subpage-content on-tint">
+            <div class="container">
+                <div class="text-grid">
+                    <div class="text-block reveal active">
                         <h3 data-i18n="sub_about_vision_title">Vizyonumuz</h3>
                         <p data-i18n="sub_about_vision_p">Yazılım outsourcing alanında küresel düzeyde güvenilir, inovatif ve değer yaratan bir lider olmak.</p>
                     </div>
-                    <div class="subpage-card reveal active">
-                        <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="text-block reveal active">
                         <h3 data-i18n="sub_about_mission_title">Misyonumuz</h3>
                         <p data-i18n="sub_about_mission_p">Müşterilerimizin iş süreçlerini optimize etmek, rekabet güçlerini artırmak ve en yüksek standartlarda teknik uzmanlığı çevik bir şekilde sunmak.</p>
                     </div>
                 </div>
 
+                </div>
+        </section>
+
+        <section class="subpage-content">
+            <div class="container">
                 <div class="section-header reveal active">
-                    <h2 data-i18n="feature_1"><i class="fas fa-check-circle" style="color: var(--accent-red); margin-right: 10px;"></i> Değerlerimiz</h2>
+                    <h2 data-i18n="sub_about_values_title">Değerlerimiz</h2>
                     <p data-i18n="services_subtitle">En son teknolojileri kullanarak iş süreçlerinizi optimize eden çözümler sunuyoruz.</p>
                 </div>
 
-                <div class="services-grid">
-                    <div class="service-card reveal active" style="background: var(--glass-bg); padding: 3rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-bolt" style="color: var(--accent-red); margin-right: 10px;"></i> Çeviklik</h3>
-                        <p style="color: var(--text-dim);">Değişen pazar koşullarına ve müşteri gereksinimlerine hızla uyum sağlıyoruz. Çevik (Agile) çalışma prensiplerimiz sayesinde projelerde maksimum verimlilik sunuyoruz.</p>
+                <div class="text-grid">
+                    <div class="text-block reveal active">
+                        <h3>Çeviklik</h3>
+                        <p>Değişen pazar koşullarına ve müşteri gereksinimlerine hızla uyum sağlıyoruz. Çevik (Agile) çalışma prensiplerimiz sayesinde projelerde maksimum verimlilik sunuyoruz.</p>
                     </div>
-                    <div class="service-card reveal active" style="background: var(--glass-bg); padding: 3rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-shield-alt" style="color: var(--accent-red); margin-right: 10px;"></i> Şeffaflık</h3>
-                        <p style="color: var(--text-dim);">Süreçlerimizin her adımında müşterilerimizle açık ve sürekli bir iletişim halindeyiz. Raporlamalarımız ve ilerleme takip araçlarımız her zaman erişilebilirdir.</p>
+                    <div class="text-block reveal active">
+                        <h3>Şeffaflık</h3>
+                        <p>Süreçlerimizin her adımında müşterilerimizle açık ve sürekli bir iletişim halindeyiz. Raporlamalarımız ve ilerleme takip araçlarımız her zaman erişilebilirdir.</p>
                     </div>
-                    <div class="service-card reveal active" style="background: var(--glass-bg); padding: 3rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-award" style="color: var(--accent-red); margin-right: 10px;"></i> Kalite</h3>
-                        <p style="color: var(--text-dim);">Yalnızca çalışan yazılım değil; test edilmiş, güvenli, temiz ve kolay ölçeklenebilir kod mimarisi üretiyoruz. Küresel standartları benimsiyoruz.</p>
+                    <div class="text-block reveal active">
+                        <h3>Kalite</h3>
+                        <p>Yalnızca çalışan yazılım değil; test edilmiş, güvenli, temiz ve kolay ölçeklenebilir kod mimarisi üretiyoruz. Küresel standartları benimsiyoruz.</p>
                     </div>
                 </div>
             </div>

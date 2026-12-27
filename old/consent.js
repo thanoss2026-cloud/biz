@@ -86,16 +86,17 @@
         if (document.getElementById('biz-consent-style')) return;
         var css = '' +
             '#biz-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
-            'background:#fff;color:#1d115a;border:2px solid #1d115a;border-radius:2px;padding:22px 24px;' +
-            'font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.5}' +
-            '#biz-consent h2{margin:0 0 8px;font-size:20px;font-weight:900;line-height:1.1;color:#1d115a}' +
-            '#biz-consent p{margin:0 0 16px}' +
-            '#biz-consent a{font-weight:500;text-decoration:underline;text-underline-offset:3px}' +
+            'background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px 22px;' +
+            'box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:Inter,Outfit,system-ui,sans-serif;font-size:14px;line-height:1.55}' +
+            '#biz-consent h2{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff;letter-spacing:0;text-transform:none}' +
+            '#biz-consent p{margin:0 0 14px;color:#cbd5e1}' +
+            '#biz-consent a{color:#38bdf8;text-decoration:underline}' +
             '#biz-consent .biz-consent-actions{display:flex;gap:10px;flex-wrap:wrap}' +
-            '#biz-consent button{flex:1 1 140px;min-height:46px;padding:10px 16px;border-radius:2px;font:inherit;font-weight:500;color:#1d115a;cursor:pointer}' +
-            '#biz-consent .biz-accept{background:#f0b501;border:2px solid #f0b501}' +
-            '#biz-consent .biz-reject{background:#fff;border:2px solid #1d115a}' +
-            '#biz-consent button:focus-visible,#biz-consent a:focus-visible{outline:3px solid #261578;outline-offset:2px}';
+            '#biz-consent button{flex:1 1 140px;min-height:44px;padding:10px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent}' +
+            '#biz-consent .biz-accept{background:#0ea5e9;color:#fff}' +
+            '#biz-consent .biz-reject{background:transparent;color:#e2e8f0;border-color:rgba(255,255,255,.35)}' +
+            '#biz-consent button:hover{filter:brightness(1.1)}' +
+            '#biz-consent button:focus-visible,#biz-consent a:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}';
         var st = document.createElement('style');
         st.id = 'biz-consent-style';
         st.textContent = css;
@@ -126,7 +127,7 @@
         p.id = 'biz-consent-body';
         p.textContent = t.body + ' ';
         var a = document.createElement('a');
-        a.href = '/yeni/gizlilik-politikasi#cerezler';
+        a.href = '/old/gizlilik-politikasi#cerezler';
         a.textContent = t.more;
         p.appendChild(a);
 

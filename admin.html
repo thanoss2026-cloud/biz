@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <title>BIZ IT Works | Yönetim Paneli (Cloud)</title>
+    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="admin.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Firebase SDK (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
@@ -32,14 +32,14 @@
                 <input type="password" id="admin-pass" placeholder="Şifrenizi Girin">
             </div>
             <button class="btn btn-save" onclick="handleLogin()" id="login-btn">Giriş Yap</button>
-            <p id="login-error" style="color: #ef4444; margin-top: 1rem; font-size: 0.9rem; display: none;">Hatalı email veya şifre.</p>
+            <p id="login-error" style="color: var(--navy); font-weight: 500; margin-top: 1rem; font-size: 0.9rem; display: none;">Hatalı email veya şifre.</p>
         </div>
     </div>
 
     <aside>
         <div class="logo">
             <img src="assets/logo-sm.webp" alt="BIZ IT Works" style="height: 40px;">
-            <div id="sync-status" style="font-size: 0.7rem; color: #ef4444; margin-top: 0.5rem;"><i class="fas fa-circle"></i> CLOUD DISCONNECTED</div>
+            <div id="sync-status" style="font-size: 0.8rem; margin-top: 0.75rem;"><i class="far fa-circle"></i> BAĞLANTI YOK</div>
         </div>
         <div class="nav-item active" data-section="hero"><i class="fas fa-rocket"></i> &nbsp; Hero Bölümü</div>
         <div class="nav-item" data-section="services"><i class="fas fa-concierge-bell"></i> &nbsp; Hizmetler</div>
@@ -54,14 +54,14 @@
         <header>
             <h2>Bulut İçerik Yönetimi</h2>
             <div class="actions">
-                <button class="btn btn-reset" onclick="resetDefaults()" style="background: transparent; border: 1px solid rgba(255,255,255,0.1);">Sıfırla</button>
+                <button class="btn btn-reset" onclick="resetDefaults()">Sıfırla</button>
                 <button class="btn btn-save" onclick="saveChanges()">Buluta Kaydet</button>
-                <button class="btn btn-reset" onclick="handleLogout()" style="margin-left: 10px; background: #334155;"><i class="fas fa-sign-out-alt"></i></button>
+                <button class="btn btn-reset" onclick="handleLogout()" aria-label="Çıkış yap"><i class="fas fa-sign-out-alt"></i></button>
             </div>
         </header>
 
-        <div id="config-alert" style="background: rgba(227, 6, 19, 0.1); border: 1px solid var(--accent); padding: 1rem; border-radius: 8px; margin-bottom: 2rem; display: none;">
-            <p style="color: white; font-size: 0.9rem;"><i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i> <strong>Dikkat:</strong> Firebase yapılandırması eksik. Lütfen <code>firebase-config.js</code> dosyasını güncelleyin.</p>
+        <div id="config-alert" style="border: 2px solid var(--navy); padding: 1rem; margin-bottom: 2rem; display: none;">
+            <p><i class="fas fa-exclamation-triangle" style="color: var(--accent);"></i> <strong>Dikkat:</strong> Firebase yapılandırması eksik. Lütfen <code>firebase-config.js</code> dosyasını güncelleyin.</p>
         </div>
 
         <div class="lang-toggle">
@@ -260,27 +260,27 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                 </p>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                     <div class="form-group">
-                        <label>📧 Genel E-posta</label>
+                        <label>Genel E-posta</label>
                         <input type="email" id="mgr_contact_email" placeholder="info@bizitworks.com">
                     </div>
                     <div class="form-group">
-                        <label>💬 WhatsApp Numarası</label>
+                        <label>WhatsApp Numarası</label>
                         <input type="text" id="mgr_contact_whatsapp" placeholder="+90 5XX XXX XX XX">
                     </div>
                     <div class="form-group">
-                        <label>👥 İK E-posta</label>
+                        <label>İK E-posta</label>
                         <input type="email" id="mgr_contact_hr" placeholder="ik@bizitworks.com">
                     </div>
                     <div class="form-group">
-                        <label>💰 Finans E-posta</label>
+                        <label>Finans E-posta</label>
                         <input type="email" id="mgr_contact_finance" placeholder="finans@bizitworks.com">
                     </div>
                     <div class="form-group">
-                        <label>📞 Genel Telefon</label>
+                        <label>Genel Telefon</label>
                         <input type="text" id="mgr_contact_phone" placeholder="+90 212 123 45 67">
                     </div>
                     <div class="form-group">
-                        <label>🌐 Web Sitesi</label>
+                        <label>Web Sitesi</label>
                         <input type="text" id="mgr_contact_web" placeholder="www.bizitworks.com">
                     </div>
                 </div>
@@ -398,7 +398,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                         <input type="text" id="cv_form_phone" value="+90 216 225 66 51">
                     </div>
                     <div class="form-group">
-                        <label>Üst Başlık (Mavi Şerit)</label>
+                        <label>Üst Başlık (Mor Şerit)</label>
                         <input type="text" id="cv_form_top_heading" value="BIZ TEKNOLOJI | ENTERPRISE SOFTWARE SOLUTIONS">
                     </div>
                 </div>
@@ -413,32 +413,32 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                 <h3>Technical Skills (Teknik Yetenekler)</h3>
                 <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">Örn: Kategori: LANGUAGES, Detaylar: Java, Python, SQL</p>
                 <div id="cv_skills_list"></div>
-                <button class="btn btn-save" onclick="addCVSkill()" style="background: #3b82f6; margin-top: 10px;"><i class="fas fa-plus"></i> Kategori Ekle</button>
+                <button class="btn" onclick="addCVSkill()" style="margin-top: 10px;"><i class="fas fa-plus"></i> Kategori Ekle</button>
             </div>
 
             <div class="card">
                 <h3>Professional Experience (İş Deneyimleri)</h3>
                 <div id="cv_exp_list"></div>
-                <button class="btn btn-save" onclick="addCVExp()" style="background: #3b82f6; margin-top: 10px;"><i class="fas fa-plus"></i> Deneyim Ekle</button>
+                <button class="btn" onclick="addCVExp()" style="margin-top: 10px;"><i class="fas fa-plus"></i> Deneyim Ekle</button>
             </div>
 
             <div class="card">
                 <h3>Education & Certs (Eğitim ve Sertifikalar)</h3>
                 <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">Örn: Derece: B.Sc. Computer Engineering, Kurum: Eskişehir Osmangazi Univ. (2013)</p>
                 <div id="cv_edu_list"></div>
-                <button class="btn btn-save" onclick="addCVEdu()" style="background: #3b82f6; margin-top: 10px;"><i class="fas fa-plus"></i> Eğitim Ekle</button>
+                <button class="btn" onclick="addCVEdu()" style="margin-top: 10px;"><i class="fas fa-plus"></i> Eğitim Ekle</button>
             </div>
 
             <div class="card">
                 <h3>Languages (Diller)</h3>
                 <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.9rem;">Örn: Dil: ENGLISH, Seviye: C1 (Advanced)</p>
                 <div id="cv_lang_list"></div>
-                <button class="btn btn-save" onclick="addCVLang()" style="background: #3b82f6; margin-top: 10px;"><i class="fas fa-plus"></i> Dil Ekle</button>
+                <button class="btn" onclick="addCVLang()" style="margin-top: 10px;"><i class="fas fa-plus"></i> Dil Ekle</button>
             </div>
 
             <div style="margin-top: 2rem; text-align: right; display: flex; justify-content: flex-end; gap: 1rem;">
-                <button class="btn" onclick="fillFatihData()" style="font-size: 1.1rem; padding: 1rem 2rem; background: #64748b;"><i class="fas fa-magic"></i> Fatih Gökçen Verilerini Doldur</button>
-                <button class="btn btn-save" onclick="generateCV()" style="font-size: 1.1rem; padding: 1rem 2rem; background: var(--accent);"><i class="fas fa-print"></i> CV OLUŞTUR VE GÖSTER</button>
+                <button class="btn" onclick="fillFatihData()" style="font-size: 1.1rem; padding: 1rem 2rem;"><i class="fas fa-magic"></i> Fatih Gökçen Verilerini Doldur</button>
+                <button class="btn btn-save" onclick="generateCV()" style="font-size: 1.1rem; padding: 1rem 2rem;"><i class="fas fa-print"></i> CV OLUŞTUR VE GÖSTER</button>
             </div>
             <div class="card">
                 <h3>Kayıtlı Adaylar (Aday Havuzu)</h3>
@@ -488,8 +488,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             auth.onAuthStateChanged((user) => {
                 if (user) {
                     document.getElementById('login-overlay').style.display = 'none';
-                    document.getElementById('sync-status').innerHTML = '<i class="fas fa-circle" style="color: #22c55e"></i> CLOUD CONNECTED';
-                    document.getElementById('sync-status').style.color = '#22c55e';
+                    document.getElementById('sync-status').innerHTML = '<i class="fas fa-circle" style="color: var(--yellow)"></i> BAĞLI';
                     
                     // Initial data pull
                     db.ref('site_content').once('value').then((snapshot) => {
@@ -518,8 +517,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     loadCandidates();
                 } else {
                     document.getElementById('login-overlay').style.display = 'flex';
-                    document.getElementById('sync-status').innerHTML = '<i class="fas fa-circle" style="color: #ef4444"></i> CLOUD DISCONNECTED';
-                    document.getElementById('sync-status').style.color = '#ef4444';
+                    document.getElementById('sync-status').innerHTML = '<i class="far fa-circle"></i> BAĞLANTI YOK';
                 }
             });
         } else {
@@ -531,7 +529,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             if (!d) {
                 d = document.createElement('div');
                 d.id = 'debug-log';
-                d.style.cssText = 'position:fixed; top:0; left:0; width:100%; max-height:200px; overflow-y:auto; background:#facc15; color:#000; z-index:999999; padding:10px; font-family:monospace; font-size:12px; border-bottom:3px solid red;';
+                d.style.cssText = 'position:fixed; top:0; left:0; width:100%; max-height:200px; overflow-y:auto; background:#f0b501; color:#1d115a; z-index:999999; padding:10px; font-family:monospace; font-size:12px; border-bottom:3px solid #1d115a;';
                 document.body.appendChild(d);
             }
             d.innerHTML += new Date().toLocaleTimeString() + ': ' + msg + '<br>';
@@ -693,17 +691,17 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     const displayUrl = url.replace(window.location.origin, '');
                     
                     const div = document.createElement('div');
-                    div.style.cssText = 'background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border-radius: 4px;';
+                    div.style.cssText = 'background: var(--tint); border: 1px solid var(--lilac); padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border-radius: 2px;';
                     div.innerHTML = `
                         <div>
                             <strong style="display: block; margin-bottom: 0.3rem;">${esc(person.name)}</strong>
                             <a href="${esc(url)}" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.85rem; text-decoration: underline;">${esc(displayUrl)}</a>
                         </div>
                         <div style="display: flex; gap: 0.5rem;">
-                            <a href="mailto:?subject=Aram%C4%B1za%20Ho%C5%9F%20Geldin!&body=Merhaba%20${encodeURIComponent(person.name)},%0D%0A%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20ailesine%20kat%C4%B1ld%C4%B1%C4%9F%C4%B1n%20i%C3%A7in%20%C3%A7ok%20mutluyuz.%20Sana%20%C3%B6zel%20haz%C4%B1rlad%C4%B1%C4%9F%C4%B1m%C4%B1z%20kar%C5%9F%C4%B1lama%20sayfas%C4%B1na%20a%C5%9Fa%C4%9F%C4%B1daki%20linkten%20ula%C5%9Fabilirsin%3A%0D%0A${encodeURIComponent(url)}%0D%0A%0D%0ATekrar%20ho%C5%9F%20geldin!%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20Ailesi" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #2563eb; color: white; text-decoration: none;" title="Mail İstemcisinde Aç (Taslak)"><i class="fas fa-envelope"></i></a>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyMailText('${jsAttr(person.name)}', '${jsAttr(url)}')" title="Sadece Metni Kopyala (Natro Webmail için)"><i class="fas fa-file-alt"></i></button>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155; color: white;" onclick="copyToClipboard('${jsAttr(url)}')" title="Sadece Linki Kopyala"><i class="fas fa-link"></i></button>
-                            <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteWelcomeLink('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
+                            <a href="mailto:?subject=Aram%C4%B1za%20Ho%C5%9F%20Geldin!&body=Merhaba%20${encodeURIComponent(person.name)},%0D%0A%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20ailesine%20kat%C4%B1ld%C4%B1%C4%9F%C4%B1n%20i%C3%A7in%20%C3%A7ok%20mutluyuz.%20Sana%20%C3%B6zel%20haz%C4%B1rlad%C4%B1%C4%9F%C4%B1m%C4%B1z%20kar%C5%9F%C4%B1lama%20sayfas%C4%B1na%20a%C5%9Fa%C4%9F%C4%B1daki%20linkten%20ula%C5%9Fabilirsin%3A%0D%0A${encodeURIComponent(url)}%0D%0A%0D%0ATekrar%20ho%C5%9F%20geldin!%0D%0ABiz%20Teknoloji%20%C3%87%C3%B6z%C3%BCmleri%20Ailesi" class="btn btn-sm" title="Mail İstemcisinde Aç (Taslak)"><i class="fas fa-envelope"></i></a>
+                            <button class="btn btn-sm" onclick="copyMailText('${jsAttr(person.name)}', '${jsAttr(url)}')" title="Sadece Metni Kopyala (Natro Webmail için)"><i class="fas fa-file-alt"></i></button>
+                            <button class="btn btn-sm" onclick="copyToClipboard('${jsAttr(url)}')" title="Sadece Linki Kopyala"><i class="fas fa-link"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteWelcomeLink('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                         </div>
                     `;
                     container.appendChild(div);
@@ -826,7 +824,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                 if (el) data[id] = el.value;
             });
             db.ref('site_content/manager_settings').set(data).then(() => {
-                alert('Yönetici sayfası ayarları kaydedildi! ✓');
+                alert('Yönetici sayfası ayarları kaydedildi!');
             }).catch(err => alert('Hata: ' + err.message));
         }
 
@@ -860,7 +858,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     const el = document.getElementById(id);
                     if (el) el.value = '';
                 });
-                alert(name + ' için yönetici linki başarıyla oluşturuldu! ✓');
+                alert(name + ' için yönetici linki başarıyla oluşturuldu!');
             }).catch(err => alert('Hata: ' + err.message));
         }
 
@@ -885,21 +883,21 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     const displayUrl = url.replace(window.location.origin, '');
 
                     const div = document.createElement('div');
-                    div.style.cssText = 'background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; margin-bottom: 1rem; border-radius: 4px;';
+                    div.style.cssText = 'background: var(--tint); border: 1px solid var(--lilac); padding: 1rem; margin-bottom: 1rem; border-radius: 2px;';
                     div.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
                             <div>
                                 <strong style="display: block; margin-bottom: 0.2rem;">${esc(person.name)}</strong>
-                                <span style="font-size: 0.8rem; color: #94a3b8;">${esc(person.position || '')} ${person.department ? '— ' + esc(person.department) : ''}</span><br>
+                                <span style="font-size: 0.8rem; color: var(--navy-soft);">${esc(person.position || '')} ${person.department ? '— ' + esc(person.department) : ''}</span><br>
                                 <a href="${esc(url)}" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.82rem; text-decoration: underline;">${esc(displayUrl)}</a>
                             </div>
                             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #2563eb; color: white;"
+                                <button class="btn btn-sm"
                                     onclick="copyMgrMailText('${jsAttr(person.name)}', '${jsAttr(person.managerName || 'Yönetici')}', '${jsAttr(url)}')"
                                     title="Mail Metnini Kopyala"><i class="fas fa-file-alt"></i></button>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #334155; color: white;"
+                                <button class="btn btn-sm"
                                     onclick="copyToClipboard('${jsAttr(url)}')" title="Linki Kopyala"><i class="fas fa-link"></i></button>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;"
+                                <button class="btn btn-sm btn-danger"
                                     onclick="deleteManagerLink('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                             </div>
                         </div>
@@ -923,7 +921,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             }
             const text = `Sayın ${mgrName},\n\n${empName} adlı çalışanımızın bilgilerini ve BIZ IT Works iletişim kanallarını içeren sayfaya aşağıdaki linkten ulaşabilirsiniz:\n\n${url}${checklistText}\n\nSaygılarımızla,\nBIZ IT Works İnsan Kaynakları`;
             navigator.clipboard.writeText(text).then(() => {
-                alert('Yönetici mail metni kopyalandı! ✓');
+                alert('Yönetici mail metni kopyalandı!');
             }).catch(err => alert('Hata: ' + err.message));
         }
 
@@ -1000,7 +998,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
                         <input type="text" placeholder="Kategori (Örn: DATABASES)" value="${esc(s.category)}" onchange="cvSkills[${idx}].category = this.value" style="flex: 1;">
                         <input type="text" placeholder="Detaylar" value="${esc(s.details)}" onchange="cvSkills[${idx}].details = this.value" style="flex: 2;">
-                        <button class="btn" style="background: #ef4444;" onclick="cvSkills.splice(${idx}, 1); renderCVSkills()"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-sm btn-danger" onclick="cvSkills.splice(${idx}, 1); renderCVSkills()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
             });
@@ -1015,7 +1013,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
                         <input type="text" placeholder="Derece / Sertifika" value="${esc(e.degree)}" onchange="cvEdu[${idx}].degree = this.value" style="flex: 1;">
                         <input type="text" placeholder="Kurum ve Yıl" value="${esc(e.institution)}" onchange="cvEdu[${idx}].institution = this.value" style="flex: 1;">
-                        <button class="btn" style="background: #ef4444;" onclick="cvEdu.splice(${idx}, 1); renderCVEdu()"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-sm btn-danger" onclick="cvEdu.splice(${idx}, 1); renderCVEdu()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
             });
@@ -1030,7 +1028,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
                         <input type="text" placeholder="Dil" value="${esc(l.language)}" onchange="cvLang[${idx}].language = this.value" style="flex: 1;">
                         <input type="text" placeholder="Seviye" value="${esc(l.level)}" onchange="cvLang[${idx}].level = this.value" style="flex: 1;">
-                        <button class="btn" style="background: #ef4444;" onclick="cvLang.splice(${idx}, 1); renderCVLang()"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-sm btn-danger" onclick="cvLang.splice(${idx}, 1); renderCVLang()"><i class="fas fa-trash"></i></button>
                     </div>
                 `;
             });
@@ -1042,7 +1040,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
             container.innerHTML = '';
             cvExp.forEach((e, idx) => {
                 container.innerHTML += `
-                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+                    <div style="background: var(--tint); padding: 1rem; border-radius: 2px; margin-bottom: 1rem; border: 1px solid var(--lilac);">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.5rem;">
                             <input type="text" placeholder="Görev Unvanı (Örn: Tech Lead)" value="${esc(e.jobTitle)}" onchange="cvExp[${idx}].jobTitle = this.value">
                             <input type="text" placeholder="Şirket Adı" value="${esc(e.company)}" onchange="cvExp[${idx}].company = this.value">
@@ -1051,7 +1049,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                         </div>
                         <textarea rows="4" placeholder="Deneyim detayları (Her satıra bir madde yazabilirsiniz)" onchange="cvExp[${idx}].description = this.value" style="width: 100%; margin-top: 0.5rem;">${esc(e.description)}</textarea>
                         <div style="text-align: right; margin-top: 0.5rem;">
-                            <button class="btn" style="background: #ef4444; font-size: 0.8rem;" onclick="cvExp.splice(${idx}, 1); renderCVExp()">Kaldır</button>
+                            <button class="btn btn-sm btn-danger" onclick="cvExp.splice(${idx}, 1); renderCVExp()">Kaldır</button>
                         </div>
                     </div>
                 `;
@@ -1114,15 +1112,15 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     const mergedFeedback = { ...((c && c.feedback) || {}), ...((allFeedback && allFeedback[id]) || {}) };
                     if (Object.keys(mergedFeedback).length) {
                         const feedbacks = Object.values(mergedFeedback);
-                        feedbackHTML = `<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        feedbackHTML = `<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--lilac);">
                             <strong style="color: var(--primary); font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">GELEN DEĞERLENDİRMELER (${feedbacks.length})</strong>`;
                         
                         feedbacks.forEach(f => {
                             if (!f || typeof f !== 'object') return;
                             const verdict = String(f.verdict ?? '');
-                            const verdictColor = verdict.includes('Olumlu') ? '#22c55e' : (verdict.includes('Olumsuz') ? '#ef4444' : '#eab308');
+                            const verdictColor = verdict.includes('Olumsuz') ? 'var(--navy)' : 'var(--purple)';
                             feedbackHTML += `
-                                <div style="background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem;">
+                                <div style="background: var(--white); padding: 0.75rem; border-radius: 2px; margin-bottom: 0.5rem; font-size: 0.85rem;">
                                     <div><strong>Yönetici:</strong> ${esc(f.manager_name)}</div>
                                     <div style="display: flex; gap: 1rem; margin: 0.25rem 0; flex-wrap: wrap;">
                                         <span><strong>Teknik:</strong> ${score(f.technical_score)}/5</span>
@@ -1138,7 +1136,7 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                     }
 
                     const div = document.createElement('div');
-                    div.style.cssText = 'background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; margin-bottom: 1rem; border-radius: 4px;';
+                    div.style.cssText = 'background: var(--tint); border: 1px solid var(--lilac); padding: 1rem; margin-bottom: 1rem; border-radius: 2px;';
                     div.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
@@ -1146,9 +1144,9 @@ Biz Teknoloji Çözümleri Ailesi</textarea>
                                 <span style="color: var(--text-dim); font-size: 0.85rem;">${esc(c.title)}</span>
                             </div>
                             <div style="display: flex; gap: 0.5rem;">
-                                <a href="${esc(cvUrl)}" target="_blank" rel="noopener" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #22c55e; color: white; text-decoration: none;" title="CV'yi Görüntüle"><i class="fas fa-file-invoice"></i> CV'ye Git</a>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #0ea5e9; color: white;" onclick="copyToClipboard('${jsAttr(feedbackUrl)}')" title="Değerlendirme Formu Linkini Kopyala"><i class="fas fa-link"></i> Anket Linkini Kopyala</button>
-                                <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: #ef4444; color: white;" onclick="deleteCandidate('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
+                                <a href="${esc(cvUrl)}" target="_blank" rel="noopener" class="btn btn-sm" title="CV'yi Görüntüle"><i class="fas fa-file-invoice"></i> CV'ye Git</a>
+                                <button class="btn btn-sm" onclick="copyToClipboard('${jsAttr(feedbackUrl)}')" title="Değerlendirme Formu Linkini Kopyala"><i class="fas fa-link"></i> Anket Linkini Kopyala</button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteCandidate('${jsAttr(id)}')" title="Sil"><i class="fas fa-trash"></i></button>
                             </div>
                         </div>
                         ${feedbackHTML}

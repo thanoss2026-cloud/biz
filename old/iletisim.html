@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <base href="/yeni/">
+    <base href="/old/">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,9 +16,11 @@
     <meta property="og:url" content="https://www.bizitworks.com/iletisim">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.bizitworks.com/assets/logo.png">
-    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="subpage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script src="consent.js" defer></script>
@@ -33,7 +35,7 @@
                 <p data-i18n="sub_contact_subtitle">Bizimle iletişime geçin, fikirlerinizi hayata geçirelim.</p>
                 <div class="breadcrumbs">
                     <a href="anasayfa" data-i18n="nav_home">Ana Sayfa</a>
-                    <span aria-hidden="true">/</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
                     <span class="current" data-i18n="sub_contact_title">İletişim</span>
                 </div>
             </div>
@@ -42,9 +44,9 @@
         <section class="subpage-content">
             <div class="container">
                 <div class="contact-grid-wrapper reveal active">
-                    <div class="contact-info">
-                        <h2 data-i18n="sub_contact_info_title">İletişim Bilgileri</h2>
-                        <p data-i18n="sub_contact_hero_p">Sorularınız, iş ortaklığı talepleriniz ve teklif almak için bizimle dilediğiniz kanal üzerinden irtibat kurabilirsiniz.</p>
+                    <div class="contact-info" style="padding: 0; background: transparent; border-right: none;">
+                        <h2 data-i18n="sub_contact_info_title" style="font-size: 2.2rem; margin-bottom: 1.5rem; text-transform: uppercase;">İletişim Bilgileri</h2>
+                        <p data-i18n="sub_contact_hero_p" style="margin-bottom: 2.5rem;">Sorularınız, iş ortaklığı talepleriniz ve teklif almak için bizimle dilediğiniz kanal üzerinden irtibat kurabilirsiniz.</p>
                         
                         <div class="info-item">
                             <i class="fas fa-envelope"></i>
@@ -60,16 +62,17 @@
                         </div>
 
                         <div class="contact-map">
-                            <iframe title="Harita" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.828570994119!2d29.011666!3d41.077222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab61389cb43f1%3A0xed4f2c96c464c185!2sLevent%2C%20Be%C5%9Fikta%C5%9F%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <!-- Embedded Google Map styled for dark mode using subpage.css filters -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.828570994119!2d29.011666!3d41.077222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab61389cb43f1%3A0xed4f2c96c464c185!2sLevent%2C%20Be%C5%9Fikta%C5%9F%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     </div>
 
-                    <form class="contact-form">
+                    <form class="contact-form" style="padding: 0;">
                         <!-- Spam tuzağı (honeypot): gerçek kullanıcılar görmez -->
                         <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
                             <label>Bu alanı boş bırakın <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
                         </div>
-                        <h2 data-i18n="sub_contact_form_title">Bize Mesaj Gönderin</h2>
+                        <h2 data-i18n="sub_contact_form_title" style="font-size: 2.2rem; margin-bottom: 2rem; text-transform: uppercase;">Bize Mesaj Gönderin</h2>
                         <div class="form-group">
                             <input type="text" name="name" maxlength="100" autocomplete="name" aria-label="Adınız Soyadınız" placeholder="Adınız Soyadınız" required data-i18n-placeholder="form_name">
                         </div>
@@ -79,8 +82,8 @@
                         <div class="form-group">
                             <textarea name="message" maxlength="5000" rows="6" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" data-i18n="btn_send">Gönder</button>
-                        <p class="form-note" data-i18n="form_kvkk_note">Kişisel verilerinizin nasıl işlendiğini <a href="kvkk" style="color: inherit; text-decoration: underline;">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.</p>
+                        <button type="submit" class="btn btn-primary" data-i18n="btn_send" style="width: 100%;">Gönder</button>
+                        <p class="form-note" style="margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.8;" data-i18n="form_kvkk_note">Kişisel verilerinizin nasıl işlendiğini <a href="kvkk" style="color: inherit; text-decoration: underline;">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.</p>
                     </form>
                 </div>
             </div>

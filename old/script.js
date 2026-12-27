@@ -85,16 +85,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // Açık olan sayfayı menüde işaretle
-    const markCurrentPage = () => {
-        const current = window.location.pathname.replace(/^\/yeni\/?/, '').replace(/\.html$/, '') || 'anasayfa';
-        document.querySelectorAll('.nav-links > li > a:not(.btn)').forEach(a => {
-            const route = routeMap[a.getAttribute('href')];
-            const here = routeMap[current === 'index' ? 'anasayfa' : current];
-            if (route && here && route.tr === here.tr) a.setAttribute('aria-current', 'page');
-        });
-    };
-
     // --- URL Routing Map ---
     const routeMap = {
         "anasayfa": { tr: "anasayfa", en: "home" },
@@ -177,7 +167,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             sub_about_title: "Hakkımızda",
             sub_about_subtitle: "Teknoloji ortağınız olarak hikayemiz, vizyonumuz ve değerlerimiz.",
             sub_about_hero_p: "BIZ IT Works olarak, işletmelerin teknolojik dönüşümlerini hızlandırmak için yenilikçi, sürdürülebilir ve yüksek performanslı yazılım outsourcing çözümleri sunuyoruz.",
-            sub_about_values_title: "Değerlerimiz",
             sub_about_vision_title: "Vizyonumuz",
             sub_about_vision_p: "Yazılım outsourcing alanında küresel düzeyde güvenilir, inovatif ve değer yaratan bir lider olmak.",
             sub_about_mission_title: "Misyonumuz",
@@ -286,7 +275,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             sub_about_title: "About Us",
             sub_about_subtitle: "Our story, vision, and core values as your technology partner.",
             sub_about_hero_p: "At BIZ IT Works, we provide innovative, sustainable, and high-performance software outsourcing solutions to accelerate the technological transformation of businesses.",
-            sub_about_values_title: "Our Values",
             sub_about_vision_title: "Our Vision",
             sub_about_vision_p: "To be a globally trusted, innovative, and value-creating leader in the software outsourcing industry.",
             sub_about_mission_title: "Our Mission",
@@ -406,7 +394,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const langDisplay = document.getElementById('current-lang');
         if (langDisplay) langDisplay.innerText = lang.toUpperCase();
         
-        // Türkçe büyük harf dönüşümü (i -> İ) sayfa diline göre yapılır
         document.documentElement.lang = lang;
         localStorage.setItem('preferred_lang', lang);
 
@@ -438,8 +425,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    markCurrentPage();
-
     // Init language
     const savedLang = localStorage.getItem('preferred_lang') || 'tr';
     setLanguage(savedLang);
@@ -454,11 +439,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const lang = opt.getAttribute('data-lang');
             setLanguage(lang);
             
-            let currentPath = window.location.pathname.replace(/^\/yeni\/?/, '').replace(/\.html$/, '');
+            let currentPath = window.location.pathname.replace(/^\/old\/?/, '').replace(/\.html$/, '');
             if (currentPath === '' || currentPath === 'index') currentPath = 'anasayfa';
             
             if (routeMap[currentPath] && routeMap[currentPath][lang] !== currentPath) {
-                window.location.href = '/yeni/' + routeMap[currentPath][lang];
+                window.location.href = '/old/' + routeMap[currentPath][lang];
             }
         });
     });
@@ -476,13 +461,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         status.className = 'form-status';
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
-        status.style.display = 'none';
+        status.style.cssText = 'margin-top: 1rem; font-size: 0.95rem; display: none;';
         form.appendChild(status);
 
         const showStatus = (type, text, withMailLink) => {
             status.textContent = text;
             status.style.display = 'block';
-            status.className = 'form-status ' + type;
+            status.style.color = type === 'ok' ? '#16a34a' : '#dc2626';
             if (withMailLink) {
                 status.appendChild(document.createTextNode(' '));
                 const a = document.createElement('a');

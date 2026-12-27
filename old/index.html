@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <base href="/yeni/">
+    <base href="/old/">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -15,10 +15,13 @@
     <meta property="og:url" content="https://www.bizitworks.com/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.bizitworks.com/assets/logo.png">
-    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="style.css">
     <!-- Hero slider stilleri (kaldırılırsa slider stilsiz kalır) -->
     <link rel="stylesheet" href="slider.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="consent.js" defer></script>
 </head>
@@ -27,16 +30,15 @@
 
     
         <!-- YENİ SLIDER BURAYA GELDİ -->
-        <main>
-        <div class="hero-slider" id="heroSlider" lang="tr">
+        <div class="hero-slider" id="heroSlider">
             <!-- Slide 1 -->
             <div class="slide active">
                 <div class="slide-bg slide-bg-1"></div>
                 <div class="slide-content">
                     <span class="slide-subtitle">Kurumsal Çözümler</span>
-                    <h1 class="slide-title"><span lang="en">Outsourcing</span> &amp; Kaynak Yönetimi</h1>
-                    <p class="slide-text">Projelerinize uygun yetenekleri esnek ve ölçeklenebilir BT kaynağı modelleriyle sağlıyoruz.</p>
-                    <a href="hizmetler#dis-kaynak" class="slide-btn">İncele</a>
+                    <h1 class="slide-title">Outsourcing & Kaynak Yönetimi</h1>
+                    <p class="slide-text">Doğru yeteneklerle projelerinizi hızlandırın. İhtiyacınıza uygun esnek ve ölçeklenebilir BT kaynağı çözümleriyle işinize değer katın.</p>
+                    <a href="hizmetler#dis-kaynak" class="slide-btn">Detaylı Bilgi</a>
                 </div>
             </div>
 
@@ -46,8 +48,8 @@
                 <div class="slide-content">
                     <span class="slide-subtitle">Geleceğin Teknolojisi</span>
                     <h2 class="slide-title">Yapay Zeka (AI)</h2>
-                    <p class="slide-text">Üretken yapay zeka ve makine öğrenimiyle süreçlerinizi otomatikleştirin, verimliliği artırın.</p>
-                    <a href="hizmetler#yapay-zeka" class="slide-btn">İncele</a>
+                    <p class="slide-text">Verilerinizi akıllı içgörülere dönüştürün. Üretken yapay zeka ve makine öğrenimi ile süreçlerinizi otomatikleştirip verimliliği artırın.</p>
+                    <a href="hizmetler#yapay-zeka" class="slide-btn">Keşfedin</a>
                 </div>
             </div>
 
@@ -57,8 +59,8 @@
                 <div class="slide-content">
                     <span class="slide-subtitle">Kusursuz Deneyim</span>
                     <h2 class="slide-title">Dijital Deneyim Platformu (DXP)</h2>
-                    <p class="slide-text">Müşterilerinize her temas noktasında kişiselleştirilmiş ve bütünleşik dijital deneyimler sunun.</p>
-                    <a href="hizmetler#dijital-donusum" class="slide-btn">İncele</a>
+                    <p class="slide-text">Müşterilerinize her temas noktasında kişiselleştirilmiş ve bütünleşik dijital deneyimler sunarak marka sadakatini güçlendirin.</p>
+                    <a href="hizmetler#dijital-donusum" class="slide-btn">İnceleyin</a>
                 </div>
             </div>
 
@@ -192,7 +194,7 @@
                             <textarea name="message" maxlength="5000" rows="4" aria-label="Mesajınız" placeholder="Mesajınız" required data-i18n-placeholder="form_message"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" data-i18n="btn_send">Gönder</button>
-                        <p class="form-note" data-i18n="form_kvkk_note">Kişisel verilerinizin nasıl işlendiğini <a href="kvkk" style="color: inherit; text-decoration: underline;">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.</p>
+                        <p class="form-note" style="margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.8;" data-i18n="form_kvkk_note">Kişisel verilerinizin nasıl işlendiğini <a href="kvkk" style="color: inherit; text-decoration: underline;">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz.</p>
                     </form>
                 </div>
             </div>
@@ -260,7 +262,7 @@
     <footer>
         <div class="container footer-content">
             <div class="footer-brand">
-                <a href="anasayfa" class="logo">
+                <a href="#home" class="logo">
                     <img src="/assets/logo-sm.webp" alt="BIZ IT Works">
                 </a>
                 <p data-i18n="footer_copy">© 2026 BIZ IT Works. Tüm hakları saklıdır.</p>

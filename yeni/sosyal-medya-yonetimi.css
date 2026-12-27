@@ -1,7 +1,0 @@
-/* Sosyal Medya Yönetimi ürün sayfası (subpage.css ile birlikte) */
-.products-stats { padding-block: clamp(3rem, 5vw, 4.5rem); background: var(--tint); }
-.products-stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-.products-stats-bar .stat-item { padding: 0; border: 0; font-size: 1.05rem; }
-.products-stats-bar .stat-item span { display: block; margin-bottom: 0.4rem; font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
-
-@media (max-width: 991px) { .products-stats-bar { grid-template-columns: repeat(2, 1fr); } }
