@@ -99,10 +99,10 @@ nav.container { display: flex; justify-content: space-between; align-items: cent
 .stat-item h3 { font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
 .stat-item p { font-size: 1.05rem; }
 
-/* --- Uzmanlık alanları (mor) --- */
-.services { padding-block: var(--section); background: var(--purple); color: var(--white); }
+/* --- Uzmanlık alanları (açık zemin) --- */
+.services { padding-block: var(--section); background: var(--tint); }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: clamp(2rem, 4vw, 4rem); }
-.service-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--purple); isolation: isolate; }
+.service-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); isolation: isolate; }
 .service-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .service-info { padding-top: 1.75rem; }
 .service-info h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
@@ -117,22 +117,22 @@ nav.container { display: flex; justify-content: space-between; align-items: cent
 .about-visual {
     position: relative; isolation: isolate;
     display: flex; align-items: flex-end; min-height: 460px;
-    background: var(--purple) url('/assets/ai_automation.webp') center / cover;
+    background: var(--tint) url('/assets/ai_automation.webp') center / cover;
 }
-.glass-box { position: relative; max-width: 80%; padding: 2rem; background: var(--purple); color: var(--white); font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
+.glass-box { position: relative; max-width: 80%; padding: 2rem; background: var(--white); color: var(--navy); font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
 .glass-box p { margin: 0; }
 
-/* --- İletişim (mor zemin, beyaz form) --- */
-.contact { padding-block: var(--section); background: var(--purple); color: var(--white); }
+/* --- İletişim (açık zemin, beyaz form) --- */
+.contact { padding-block: var(--section); background: var(--tint); }
 .contact-box { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
 .contact-info > p { font-size: 1.2rem; margin-bottom: 2.5rem; }
-.info-item { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--purple-line); }
-.info-item i { flex: 0 0 1.25rem; margin-top: 0.3rem; text-align: center; color: var(--yellow); }
+.info-item { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--lilac); }
+.info-item i { flex: 0 0 1.25rem; margin-top: 0.3rem; text-align: center; color: var(--purple); }
 .info-item strong { display: block; }
 .info-item a { font-family: var(--font-micro); font-weight: 800; font-size: 1.1rem; }
 .info-item a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.contact-form { background: var(--white); color: var(--navy); padding: clamp(1.5rem, 4vw, 3.5rem); }
+.contact-form { background: var(--white); color: var(--navy); padding: clamp(1.5rem, 3vw, 2.5rem); }
 .form-group { margin-bottom: 1.25rem; }
 .form-group input, .form-group textarea {
     width: 100%; padding: 1rem 1.1rem;
@@ -157,16 +157,17 @@ nav.container { display: flex; justify-content: space-between; align-items: cent
 .reference-item:hover { background: var(--tint); }
 .reference-item img { width: min(100%, 180px); height: 58px; object-fit: contain; mix-blend-mode: multiply; }
 .reference-item img[src*="turkish-airlines"] { height: 78px; }
-/* GAİN logosunun yazısı beyaz; mor zeminde okunur */
-.reference-item:has(img[src*="gain-logo"]) { background: var(--purple); }
-.reference-item img[src*="gain-logo"] { mix-blend-mode: normal; }
+/* GAİN logosunun yazısı beyaz; beyaz zeminde okunması için koyuya çevrilir, kırmızısı korunur */
+.reference-item img[src*="gain-logo"] { filter: invert(1) hue-rotate(180deg); }
 
 /* --- Alt bilgi --- */
-footer { padding-block: 3.5rem; background: var(--purple); color: var(--white); font-family: var(--font-micro); font-weight: 800; }
+footer { padding-block: 1.75rem; background: var(--white); border-top: 1px solid var(--lilac); font-family: var(--font-micro); font-weight: 800; }
 .footer-content { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
-.footer-brand .logo { margin-bottom: 1rem; }
+/* Logonun yazısı beyaz; beyaz zeminde okunması için küçük mor kutuda durur */
+.footer-brand .logo { margin-bottom: 0.75rem; padding: 0.5rem 0.9rem; background: var(--purple); }
+.footer-brand .logo img { height: 34px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
-.footer-links a:hover { color: var(--yellow); }
+.footer-links a:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* --- Belirme --- */
 .reveal { opacity: 0; transition: opacity 0.6s ease; }
@@ -220,5 +221,5 @@ footer { padding-block: 3.5rem; background: var(--purple); color: var(--white); 
     .references-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .reference-item { min-height: 110px; padding: 1rem; }
     .reference-item img { height: 46px; }
-    .footer-links { flex-direction: column; }
+    .footer-links { display: grid; grid-template-columns: auto auto; gap: 0.75rem 1.5rem; }
 }
