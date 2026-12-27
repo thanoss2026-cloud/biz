@@ -9,7 +9,7 @@ body.welcome-page { display: flex; flex-direction: column; min-height: 100vh; }
 .welcome-text h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: 0; text-transform: none; margin-bottom: 1.25rem; }
 .welcome-text p { font-size: 1.15rem; margin-bottom: 1.25rem; }
 .welcome-text .signature { font-weight: 500; }
-.welcome-graphic { position: relative; overflow: hidden; background: var(--purple); isolation: isolate; }
+.welcome-graphic { position: relative; overflow: hidden; background: var(--tint); isolation: isolate; }
 .graphic-img { display: block; width: 100%; }
 
 .welcome-cards-section { padding-block: clamp(3rem, 5vw, 5rem); background: var(--tint); }
