@@ -550,6 +550,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const savedLang = localStorage.getItem('preferred_lang') || 'tr';
     setLanguage(savedLang);
 
+    // Yasal metinlerde dil sonradan seçildiği için #cookies gibi bölüme burada gidilir
+    const hashTarget = document.querySelector('.policy-box') && location.hash && document.getElementById(location.hash.slice(1));
+    if (hashTarget) hashTarget.scrollIntoView();
+
     // Language switcher event listeners
     document.querySelectorAll('.lang-option').forEach(opt => {
         // Klavye ile seçilebilsin (mobil menüdeki seçenekler role="button")

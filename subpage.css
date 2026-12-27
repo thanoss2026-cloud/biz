@@ -23,6 +23,9 @@
 
 /* --- Yasal metinler --- */
 .policy-box { max-width: 78ch; font-size: 1.1rem; line-height: 1.6; }
+/* Metnin iki dili de sayfadadır; seçili dildeki görünür */
+html:not([lang="en"]) .policy-box[lang="en"],
+html[lang="en"] .policy-box[lang="tr"] { display: none; }
 .policy-box h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin: 3rem 0 1rem; }
 .policy-box h2:first-child { margin-top: 0; }
 .policy-box p, .policy-box ul { margin-bottom: 1.25rem; }
