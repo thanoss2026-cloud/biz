@@ -102,9 +102,8 @@ nav.container { display: flex; justify-content: space-between; align-items: cent
 /* --- Uzmanlık alanları (mor) --- */
 .services { padding-block: var(--section); background: var(--purple); color: var(--white); }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: clamp(2rem, 4vw, 4rem); }
-/* Fotoğraflar tek renk (mor tonlu) gösterilir; palet dışı renk oluşmaz */
-.service-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--purple); isolation: isolate; }
-.service-img img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; }
+.service-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--purple); isolation: isolate; }
+.service-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .service-info { padding-top: 1.75rem; }
 .service-info h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 
@@ -116,11 +115,11 @@ nav.container { display: flex; justify-content: space-between; align-items: cent
 .features-list li { padding: 0.85rem 0; border-bottom: 1px solid var(--lilac); font-weight: 500; }
 .features-list i { margin-right: 0.6rem; color: var(--purple); }
 .about-visual {
+    position: relative; isolation: isolate;
     display: flex; align-items: flex-end; min-height: 460px;
     background: var(--purple) url('/assets/ai_automation.webp') center / cover;
-    background-blend-mode: luminosity;
 }
-.glass-box { max-width: 80%; padding: 2rem; background: var(--purple); color: var(--white); font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
+.glass-box { position: relative; max-width: 80%; padding: 2rem; background: var(--purple); color: var(--white); font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
 .glass-box p { margin: 0; }
 
 /* --- İletişim (mor zemin, beyaz form) --- */
